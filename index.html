@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="2.1">
+<meta name="version" content="2.1.1">
 <meta name="theme-color" id="metaTheme" content="#0a0f19">
 <meta name="description" content="오리온자리·전갈자리·페가수스자리 등 별자리 14개의 별 99개를 골라 별의 색과 표면 온도를 비교하는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 별의 색">
@@ -5839,7 +5839,7 @@ void main() {
    단, 베텔게우스는 교과서 그림 값 약 3,300 K(위키백과 3,779 K)를 쓴다(v1.3.1, 덱 3차시 그림과 맞춤).
    T가 [낮은 값, 높은 값]이면 두 별이 함께 보이거나(카펠라) 빠르게 자전해 극과 적도의 온도가 다른 별(베가·알타이르)이다.
    ════════════════════════════════════════════════════════════════════ */
-const APP_VERSION = '2.1';
+const APP_VERSION = '2.1.1';
 const APP_DATE = '2026-12-09';
 
 /* ── 온도 ── */
@@ -8514,7 +8514,8 @@ function bind() {
       e.preventDefault(); cycleSky(e.key === 'ArrowRight' ? 1 : -1);
       const g = scenes.sky.el[SKY.sel]; if (t.closest && t.closest('.star') && g) g.g.focus();
     }
-    else if (S.screen === 'mcq' && /^[1-5]$/.test(e.key) && !mcq.done) {     // 확인 문제: 숫자 키 1~5로 보기 고르기(입력 칸·창이 열려 있으면 위에서 이미 걸러짐)
+    // v2.1.1: 단원 이동 메뉴가 펼쳐져 있으면 숫자 키로 그 뒤에 가려진 보기를 고르지 않음
+    else if (S.screen === 'mcq' && /^[1-5]$/.test(e.key) && !mcq.done && !document.querySelector('.unav-btn[aria-expanded="true"]')) {     // 확인 문제: 숫자 키 1~5로 보기 고르기(입력 칸·창이 열려 있으면 위에서 이미 걸러짐)
       const id = mcq.order[mcq.cur]; if (mcq.ans[id] == null) { e.preventDefault(); pickOpt(mcq.perm[id][+e.key - 1]); }
     }
   });
