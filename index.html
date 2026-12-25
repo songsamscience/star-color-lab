@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="2.2">
+<meta name="version" content="2.3">
 <meta name="theme-color" id="metaTheme" content="#0a0f19">
 <meta name="description" content="오리온자리·전갈자리·페가수스자리 등 별자리 14개의 별 99개를 골라 별의 색과 표면 온도를 비교하는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 별의 색">
@@ -124,7 +124,7 @@ main{min-height:0;position:relative;overflow:hidden}
 .tool[aria-busy="true"]{opacity:.55;cursor:progress}
 .stage{position:relative;flex:1;min-height:0;border-radius:var(--r-3);overflow:hidden;background:var(--night-0);border:1px solid var(--line-1);user-select:none;-webkit-user-select:none}
 .stage>svg{position:absolute;inset:0;width:100%;height:100%}
-#stageCompare,#stageLight{touch-action:pan-y}
+#stageCompare,#stageLight,#stageMatch{touch-action:pan-y}
 .obs{min-height:34px;margin:0;padding:8px 4px 0;display:flex;gap:10px;align-items:flex-start;font:500 15px/1.5 var(--font-ui);color:var(--text-1)}
 .obs svg{margin-top:2px;color:var(--accent)}
 .shutter{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:shut 320ms var(--ease-out)}
@@ -334,6 +334,7 @@ main{min-height:0;position:relative;overflow:hidden}
 .card h3{font:800 18px/1.35 var(--font-ui);margin-bottom:var(--sp-3)}
 .card .fig{position:relative;aspect-ratio:16/9;border-radius:var(--r-2);overflow:hidden;background:var(--night-0);border:1px solid var(--line-1);margin-bottom:var(--sp-3)}
 .card .fig>svg{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:480px){ .card .fig{aspect-ratio:4/3} }                 /* v2.3: 좁은 카드는 그림을 높여 이름표 자리를 만든다 */
 .card p{margin:0 0 var(--sp-2);font:400 15px/1.7 var(--font-ui);max-width:44ch}
 .card .def{font-weight:600}
 .card ul{margin:0 0 var(--sp-2);padding-left:1.1em;font-size:15px;line-height:1.65;max-width:44ch}
@@ -727,6 +728,28 @@ body.demo-clean .quick button,body.demo-clean #lookup{display:none}
 .quick button:disabled{opacity:.55;cursor:default}
 @media(min-width:761px) and (max-width:900px){.quick{flex-wrap:wrap}.quick .obs{width:100%}.quick button:not([data-cycle]){flex:1}}
 @media(max-width:760px) and (orientation:landscape){.stage{aspect-ratio:1.6;min-height:350px}.bench{position:static}}
+/* v2.3 */
+@media(max-width:760px){.bench:has(#qCheck)+.panel .panel-foot{display:none}.kbd-only{display:none}}   /* 순서 맞히기의 단추는 장면 바로 아래에 있다 */
+/* 머리줄 맞춤 — fitTop()이 넘칠 때만 한 단계씩 붙인다 */
+@media(min-width:966px){.top.f1 .tab{padding:0 9px 0 8px;gap:6px}}
+.top.f2 .unav-btn .unav-tx,.top.f3 .title,.top.f4 .tab .tl-long,.top.f6 .help-btn,.top.f6 .report-btn,.top.f6 .hsep,.top.f7 .tab .badge,.top.f7 .unav-btn .unav-cv,.top.f8 .brand-word{display:none}
+.top.f2 .unav-btn{padding:0 7px}.top.f4 .tab .tl-short{display:inline}
+@media(min-width:761px){.top.f5{gap:5px;padding-inline:9px}.top.f5 .vdiv{display:none}.top.f7 .tab{padding:0 4px;gap:4px}}
+/* 별빛 온도 맞추기 */
+#stageMatch .st-n0{stop-color:#14294c}#stageMatch .st-n1{stop-color:#05091a}
+.mt-star{fill:var(--on-stage-accent);font-weight:800;letter-spacing:.04em}
+.mt-st{color:var(--accent-strong);font-weight:800;letter-spacing:.04em;white-space:nowrap}
+.mt-sum{font:700 13px/1 var(--font-ui);color:var(--text-2);font-variant-numeric:tabular-nums}
+.mt-found td{padding:7px 6px}.mt-found td:first-child{width:22px;padding-right:0}
+.mt-found td small{display:block;font:500 12px/1.4 var(--font-ui);color:var(--text-2)}
+#panelFoot .btn[disabled]{opacity:.45}
+/* 도장 카드: 넓은 화면은 장면 위쪽 글 바로 아래 빈 하늘에(띠·찾은 별·단추를 가리지 않게), 휴대폰은 아래 탭 줄 위에.
+   낮은 화면은 그 자리에 ‘다시 하기’가 있어 맨 위 머리줄 자리로 올린다 */
+:root{--unav-card-b:calc(100vh - 296px)}
+@media(min-width:1500px) and (min-height:900px){:root{--unav-card-b:calc(100vh - 356px)}}
+@media(max-width:760px){:root{--unav-card-b:72px}}
+@supports (height:1dvh){@media(max-width:760px) and (max-height:740px),(max-height:500px){:root{--unav-card-b:calc(100dvh - 102px)}}}
+@media(max-width:350px){body .unav-card{column-gap:9px}body .unav-card .st{width:40px;height:40px}body .unav-card p{font-size:12px}}
 }
 </style>
 </head>
@@ -766,6 +789,7 @@ body.demo-clean .quick button,body.demo-clean #lookup{display:none}
       <div class="stage" id="stageSky"></div>
       <div class="stage" id="stageCompare" hidden></div>
       <div class="stage" id="stageLight" hidden></div>
+      <div class="stage" id="stageMatch" hidden></div>
       <div class="quick" id="quick"><p class="obs" id="obs" aria-live="polite"></p></div>
     </div>
     <aside class="panel" id="panel" aria-label="조작판">
@@ -5783,20 +5807,25 @@ void main() {
   global.Stage3D = Stage3D;
 })(window);
 
-/* unitnav.js — 8단원 「별과 우주」 실험실 사이 이동 메뉴 (다섯 실험실 공용, 스타일 포함)
-   UnitNav.mount(자리, { current: 'parallax' | 'brightness' | 'color' | 'galaxy' | 'expansion' })
-   - 머리줄의 단추 하나 → 실험 5개 + 실험 모음 목록. 다른 실험은 새 창으로 연다(쓰던 답안·기록을 잃지 않게).
-   - 색은 실험실 토큰(--surface-1·--line-2·--text-1 …)을 그대로 쓰고, 없으면 --unav-*로 덮어쓴다. */
+/* unitnav.js v2 — 8단원 「별과 우주」 실험실 사이 이동 메뉴 + 탐험 여권(도장) (여섯 실험실 공용, 스타일 포함)
+   UnitNav.mount(자리, { current: 'parallax' | 'brightness' | 'color' | 'galaxy' | 'expansion' | 'lux' })
+   - 머리줄의 단추 하나 → 실험 6개 + 실험 모음 목록. 다른 실험은 새 창으로 연다(쓰던 답안·기록을 잃지 않게).
+   - 색은 실험실 토큰(--surface-1·--line-2·--text-1 …)을 그대로 쓰고, 없으면 --unav-*로 덮어쓴다.
+   UnitNav.stamp('parallax')  도장 미션을 끝냈을 때 한 번 부른다. 처음 받는 도장이면 축하 카드를 띄우고 true를 돌려준다.
+   UnitNav.stamps()           { 실험 id: '2026-12-25' }  ·  UnitNav.clearStamps() 모두 지우기
+   - 도장은 이 기기의 브라우저에만 남는다(localStorage 'ssv-u8-stamps' — 이름·학번은 담지 않음). 같은 주소(songsamscience.github.io)의 실험실끼리 함께 쓴다. */
 (function (global) {
   'use strict';
   const BASE = 'https://songsamscience.github.io/';
   const LABS = [
-    { id: 'parallax', name: '연주 시차', sub: '시차로 별까지의 거리 알아내기', url: BASE + 'parallax-lab/' },
-    { id: 'brightness', name: '별의 밝기', sub: '거리에 따른 밝기 · 겉보기 등급과 절대 등급', url: BASE + 'star-brightness-lab/' },
-    { id: 'color', name: '별의 색', sub: '별의 색과 표면 온도', url: BASE + 'star-color-lab/' },
-    { id: 'galaxy', name: '우리 은하', sub: '우리 은하의 모양과 성단 · 성운', url: BASE + 'milky-way-lab/' },
-    { id: 'expansion', name: '우주 팽창', sub: '풍선 모형으로 보는 팽창하는 우주', url: BASE + 'expansion-lab/' }
+    { id: 'parallax', name: '연주 시차', sub: '시차로 별까지의 거리 알아내기', mission: '「시차 사냥」 끝내기', url: BASE + 'parallax-lab/' },
+    { id: 'brightness', name: '별의 밝기', sub: '거리에 따른 밝기 · 겉보기 등급과 절대 등급', mission: '「별빛 카드 대결」 끝내기', url: BASE + 'star-brightness-lab/' },
+    { id: 'color', name: '별의 색', sub: '별의 색과 표면 온도', mission: '「별빛 온도 맞추기」 끝내기', url: BASE + 'star-color-lab/' },
+    { id: 'galaxy', name: '우리 은하', sub: '우리 은하의 모양과 성단 · 성운', mission: '「내 생일 밤하늘 카드」 만들기', url: BASE + 'milky-way-lab/' },
+    { id: 'expansion', name: '우주 팽창', sub: '풍선 모형으로 보는 팽창하는 우주', mission: '「예상하고 부풀리기」 끝내기', url: BASE + 'expansion-lab/' },
+    { id: 'lux', name: '조도계', sub: '카메라로 빛의 밝기 재기', mission: '세 거리 이상에서 밝기 재기', url: BASE + 'lux-meter/' }
   ];
+  const KEY = 'ssv-u8-stamps';
   const HUB = BASE + 'Stars-and-Universe-Experiments-Collection/';
   const CSS = `
 .unav{position:relative;display:inline-flex}
@@ -5825,32 +5854,86 @@ void main() {
 .unav-now{font-size:12px;font-weight:600;color:var(--unav-fg2,var(--text-2,#b3bfd0))}
 .unav-sep{height:1px;margin:6px 8px;background:var(--unav-line,var(--line-1,rgba(150,180,255,.16)))}
 .unav-hub .unav-n{border-style:dashed}
+.unav-n.is-st{position:relative;border-color:var(--unav-stamp,#e8a72c);color:var(--unav-stamp,#e8a72c);transform:rotate(-8deg)}
+.unav-n.is-st::after{content:"";position:absolute;inset:2px;border-radius:50%;border:1px solid currentColor;opacity:.55}
+.unav-item[aria-current="page"] .unav-n.is-st{background:transparent;color:var(--unav-stamp,#e8a72c);border-color:var(--unav-stamp,#e8a72c)}
+.unav-n.is-st svg{width:14px;height:14px;fill:currentColor;stroke:none;color:inherit}
+.unav-head .unav-cnt{margin-left:auto;font-variant-numeric:tabular-nums;color:var(--unav-fg2,var(--text-2,#b3bfd0))}
+.unav-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 10px 6px;font-size:12px;line-height:1.4;color:var(--unav-fg2,var(--text-3,#8d9bb0))}
+.unav-clr{position:relative;border:0;background:none;padding:4px 2px;font:600 12px/1.3 var(--font-ui,inherit);color:var(--unav-fg2,var(--text-2,#b3bfd0));text-decoration:underline;text-underline-offset:3px;white-space:nowrap;cursor:pointer}
+.unav-clr::before{content:"";position:absolute;inset:-9px -6px}
+.unav-clr:focus-visible,.unav-card a:focus-visible,.unav-card button:focus-visible{outline:2px solid var(--focus,#9be7d9);outline-offset:2px}
+.unav-card{position:fixed;z-index:95;left:50%;bottom:calc(var(--unav-card-b,18px) + env(safe-area-inset-bottom,0px));width:min(420px,calc(100vw - 24px));transform:translateX(-50%);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 12px 14px 16px;border-radius:var(--r-3,14px);border:1px solid var(--unav-line2,var(--line-2,rgba(150,180,255,.3)));background:var(--unav-bg,var(--surface-1,#0e1524));color:var(--unav-fg,var(--text-1,#e9eef6));box-shadow:0 18px 48px rgba(0,0,0,.45),0 2px 6px rgba(0,0,0,.2);font-family:var(--font-ui,inherit);animation:unavCard .32s cubic-bezier(.2,.8,.3,1)}
+.unav-card .st{display:grid;place-items:center;width:58px;height:58px;border-radius:50%;border:2px solid var(--unav-stamp,#e8a72c);color:var(--unav-stamp,#e8a72c);position:relative;transform:rotate(-10deg);animation:unavStamp .46s .12s cubic-bezier(.2,1.5,.4,1) both}
+.unav-card .st::after{content:"";position:absolute;inset:4px;border-radius:50%;border:1px dashed currentColor;opacity:.7}
+.unav-card .st svg{width:28px;height:28px;fill:currentColor}
+.unav-card b{display:block;font-size:15px;font-weight:800;line-height:1.35}
+.unav-card p{margin:3px 0 0;font-size:13px;line-height:1.5;color:var(--unav-fg2,var(--text-2,#b3bfd0))}
+.unav-card a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+.unav-card button{align-self:start;display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:10px;background:none;color:var(--unav-fg2,var(--text-2,#b3bfd0));cursor:pointer;position:relative}
+.unav-card button::before{content:"";position:absolute;inset:-4px}
+.unav-card button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@keyframes unavCard{from{opacity:0;transform:translate(-50%,16px)}}
+@keyframes unavStamp{from{opacity:0;transform:rotate(14deg) scale(1.7)}}
 @media (max-width:860px){.unav-btn .unav-tx{display:none}.unav-btn{padding:0 7px}}
 @media (max-width:380px){.unav-btn .unav-cv{display:none}.unav-btn{padding:0 6px}}
-@media (prefers-reduced-motion:reduce){.unav-pop,.unav-btn,.unav-cv{transition:none}}
-@media print{.unav{display:none}}`;
+@media (prefers-reduced-motion:reduce){.unav-pop,.unav-btn,.unav-cv{transition:none}.unav-card,.unav-card .st{animation:none}}
+@media print{.unav,.unav-card,.unav-pop{display:none}}`;
   const IC = {
     grid: '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="2.6"/><ellipse cx="12" cy="12" rx="9.5" ry="4.2" transform="rotate(-24 12 12)"/><circle cx="19.4" cy="7.2" r="1.1" fill="currentColor" stroke="none"/></svg>',
     cv: '<svg class="unav-cv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>',
     out: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 5h5v5"/><path d="M19 5l-8 8"/><path d="M11 6H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-4"/></svg>',
+    star: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.6 5.5 6 .8-4.4 4.2 1.1 6-5.3-2.9-5.3 2.9 1.1-6L3.4 9.5l6-.8z"/></svg>',
+    x: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg>',
     home: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 10v9h12v-9"/></svg>'
   };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
+  /* ── 탐험 여권(도장) ── */
+  const css = () => { if (!document.getElementById('unav-css')) { const st = document.createElement('style'); st.id = 'unav-css'; st.textContent = CSS; document.head.appendChild(st); } };
+  const stamps = () => { try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'), s = {}; LABS.forEach(l => { if (o && o.s && typeof o.s[l.id] === 'string') s[l.id] = o.s[l.id]; }); return s; } catch (e) { return {}; } };
+  const saveStamps = s => { try { localStorage.setItem(KEY, JSON.stringify({ v: 1, s })); return true; } catch (e) { return false; } };
+  const redraws = [];
+  const redraw = () => redraws.forEach(f => f());
+  function clearStamps() { saveStamps({}); redraw(); }
+  let card = null, cardT = 0;
+  function closeCard() { clearTimeout(cardT); if (card) { card.remove(); card = null; } }
+  function stamp(id, o = {}) {
+    const lab = LABS.find(l => l.id === id), s = stamps(); if (!lab || s[id]) return false;
+    const d = new Date(), p = n => String(n).padStart(2, '0');
+    s[id] = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+    saveStamps(s); redraw(); if (o.silent) return true;
+    css(); closeCard();
+    const n = Object.keys(s).length, all = n === LABS.length;
+    card = document.createElement('div'); card.className = 'unav-card'; card.setAttribute('role', 'status');
+    card.innerHTML = '<span class="st">' + IC.star + '</span><div><b>' + (all ? '도장 여섯 개를 다 모았어요!' : '「' + esc(lab.name) + '」 도장을 받았어요!') + '</b><p>별과 우주 탐험 여권 ' + n + '/' + LABS.length + ' · <a href="' + HUB + '#passport" target="_blank" rel="noopener">' + (all ? '탐험 증서 받기' : '여권 보기') + '</a></p></div><button type="button" aria-label="닫기">' + IC.x + '</button>';
+    card.querySelector('button').addEventListener('click', closeCard);
+    document.body.appendChild(card); cardT = setTimeout(closeCard, all ? 14000 : 8000);
+    return true;
+  }
+  global.addEventListener('storage', e => { if (e.key === KEY) redraw(); });   /* 다른 창에서 받은 도장도 바로 보이게 */
+
   function mount(host, o = {}) {
     if (!host) return null;
-    if (!document.getElementById('unav-css')) { const st = document.createElement('style'); st.id = 'unav-css'; st.textContent = CSS; document.head.appendChild(st); }
+    css();
     const cur = o.current, wrap = document.createElement('div'); wrap.className = 'unav';
     const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'unav-btn'; btn.setAttribute('aria-haspopup', 'true'); btn.setAttribute('aria-expanded', 'false');
     btn.title = '8단원 별과 우주 — 다른 실험으로 이동'; btn.setAttribute('aria-label', '8단원 별과 우주, 다른 실험으로 이동');
     btn.innerHTML = IC.grid + '<span class="unav-tx">' + esc(o.label || '8단원 실험') + '</span>' + IC.cv;
     const pop = document.createElement('div'); pop.className = 'unav-pop'; pop.hidden = true; pop.setAttribute('role', 'menu'); pop.setAttribute('aria-label', '8단원 별과 우주 실험');
-    pop.innerHTML = '<div class="unav-head"><b>별과 우주</b><span>중2 · 8단원 실험 5개</span></div>' +
-      LABS.map((l, i) => l.id === cur
-        ? '<div class="unav-item" role="menuitem" aria-current="page" tabindex="-1"><span class="unav-n">' + (i + 1) + '</span><span class="unav-t"><b>' + esc(l.name) + '</b><span>' + esc(l.sub) + '</span></span><span class="unav-now">지금 화면</span></div>'
-        : '<a class="unav-item" role="menuitem" tabindex="-1" href="' + l.url + '" target="_blank" rel="noopener"><span class="unav-n">' + (i + 1) + '</span><span class="unav-t"><b>' + esc(l.name) + '</b><span>' + esc(l.sub) + '</span></span>' + IC.out + '</a>').join('') +
-      '<div class="unav-sep" role="separator"></div>' +
-      '<a class="unav-item unav-hub" role="menuitem" tabindex="-1" href="' + HUB + '" target="_blank" rel="noopener"><span class="unav-n">' + IC.home + '</span><span class="unav-t"><b>실험 모음</b><span>별과 우주 실험 한눈에 보기</span></span>' + IC.out + '</a>';
+    const draw = () => {
+      const got = stamps(), n = Object.keys(got).length;
+      const num = (l, i) => got[l.id] ? '<span class="unav-n is-st" title="' + got[l.id] + '에 받은 도장">' + IC.star + '</span>' : '<span class="unav-n">' + (i + 1) + '</span>';
+      const txt = l => '<span class="unav-t"><b>' + esc(l.name) + '</b><span>' + (got[l.id] ? '도장 받음 · ' + esc(l.sub) : '도장: ' + esc(l.mission)) + '</span></span>';
+      pop.innerHTML = '<div class="unav-head"><b>별과 우주</b><span>중2 · 8단원 실험 ' + LABS.length + '개</span><span class="unav-cnt">도장 ' + n + '/' + LABS.length + '</span></div>' +
+        LABS.map((l, i) => l.id === cur
+          ? '<div class="unav-item" role="menuitem" aria-current="page" tabindex="-1">' + num(l, i) + txt(l) + '<span class="unav-now">지금 화면</span></div>'
+          : '<a class="unav-item" role="menuitem" tabindex="-1" href="' + l.url + '" target="_blank" rel="noopener">' + num(l, i) + txt(l) + IC.out + '</a>').join('') +
+        '<div class="unav-sep" role="separator"></div>' +
+        '<a class="unav-item unav-hub" role="menuitem" tabindex="-1" href="' + HUB + '" target="_blank" rel="noopener"><span class="unav-n">' + IC.home + '</span><span class="unav-t"><b>실험 모음</b><span>별과 우주 실험 한눈에 보기</span></span>' + IC.out + '</a>' +
+        (n ? '<div class="unav-foot"><span>도장은 이 기기에만 남아요.</span><button type="button" class="unav-clr">도장 지우기</button></div>' : '');
+    };
+    draw(); redraws.push(draw);
     wrap.appendChild(btn); host.appendChild(wrap); document.body.appendChild(pop);
     const items = () => [...pop.querySelectorAll('.unav-item')];
     let open = false, timer = 0;
@@ -5862,7 +5945,7 @@ void main() {
     };
     const show = focusFirst => {
       if (open) return; open = true; clearTimeout(timer); pop.hidden = false; place(); btn.setAttribute('aria-expanded', 'true');
-      requestAnimationFrame(() => pop.classList.add('is-open'));
+      requestAnimationFrame(() => {if(open)pop.classList.add('is-open')});
       if (focusFirst) { const it = items(); (it.find(e => e.getAttribute('aria-current')) || it[0]).focus(); }
     };
     const hide = back => {
@@ -5881,14 +5964,18 @@ void main() {
       else if (e.key === 'Tab') hide();
       if (/^[a-zA-Z0-9 ]$/.test(e.key)) e.stopPropagation(); /* 실험실 단축키(D·F·R·숫자)가 메뉴 안에서 눌리지 않게 */
     });
-    pop.addEventListener('click', e => { if (e.target.closest('a')) hide(); });
+    pop.addEventListener('click', e => {
+      if (e.target.closest('a')) { hide(); return; }
+      const c = e.target.closest('.unav-clr'); if (!c) return;
+      if (c.dataset.sure) { clearStamps(); (items()[0] || btn).focus(); } else { c.dataset.sure = '1'; c.textContent = '한 번 더 누르면 지워요'; }
+    });
     document.addEventListener('pointerdown', e => { if (open && !pop.contains(e.target) && !wrap.contains(e.target)) hide(); }, true);
     document.addEventListener('keydown', e => { if (open && e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); hide(true); } }, true); /* 마우스로 연 뒤에도 Esc로 닫힌다 */
     global.addEventListener('resize', () => { if (open) place(); });
     global.addEventListener('blur', () => hide());
     return { el: wrap, button: btn, pop, show, hide, isOpen: () => open };
   }
-  global.UnitNav = { mount, LABS, HUB };
+  global.UnitNav = { mount, stamp, stamps, clearStamps, LABS, HUB };
 })(window);
 
 /* ════════════════════════════════════════════════════════════════════
@@ -5897,8 +5984,10 @@ void main() {
    단, 베텔게우스는 교과서 그림 값 약 3,300 K(위키백과 3,779 K)를 쓴다(v1.3.1, 덱 3차시 그림과 맞춤).
    T가 [낮은 값, 높은 값]이면 두 별이 함께 보이거나(카펠라) 빠르게 자전해 극과 적도의 온도가 다른 별(베가·알타이르)이다.
    ════════════════════════════════════════════════════════════════════ */
-const APP_VERSION = '2.2';
-const APP_DATE = '2026-12-20';
+/* 구형 아이패드(iPadOS 15)·크롬 98 이하에는 roundRect가 없다 → 모서리가 각진 네모로 대신 그린다(없으면 3D 화면의 결과 저장이 멈춤 — vendor/stage3d.js가 쓴다) */
+if (typeof CanvasRenderingContext2D === 'function' && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
+const APP_VERSION = '2.3';
+const APP_DATE = '2026-12-25';
 
 /* ── 온도 ── */
 const toC = K => K - 273.15;
@@ -5928,7 +6017,7 @@ const CAT_SWATCH_K = { blue: 40000, bw: 17000, white: 8600, yw: 6500, yellow: 55
 
 /* ── 별 (id · 한글 이름 · 표기 · 별자리 · 적경(시) · 적위(°) · 겉보기 등급 V · 표면 온도 K) ── */
 const STARS = [
-  { id: 'betelgeuse', ko: '베텔게우스', des: '오리온자리 α', con: 'ori', ra: 5.91953, dec: 7.4071, V: 0.5, T: 3300, note: '교과서 비교용 값이에요. 관측 연구에서는 약 3,650 K로도 제시해요.', wiki: "Betelgeuse" },
+  { id: 'betelgeuse', ko: '베텔게우스', des: '오리온자리 α', con: 'ori', ra: 5.91953, dec: 7.4071, V: 0.5, T: 3300, note: '교과서 비교용 값이에요. 관측 연구에서는 약 3,650\u00A0K로도 제시해요.', wiki: "Betelgeuse" },
   { id: 'rigel', ko: '리겔', des: '오리온자리 β', con: 'ori', ra: 5.2423, dec: -8.2016, V: 0.13, T: 12100, wiki: "Rigel" },
   { id: 'bellatrix', ko: '벨라트릭스', des: '오리온자리 γ', con: 'ori', ra: 5.41885, dec: 6.3497, V: 1.64, T: 22017, wiki: "Bellatrix" },
   { id: 'mintaka', ko: '민타카', des: '오리온자리 δ', con: 'ori', ra: 5.53344, dec: -0.2991, V: 2.23, T: 31400, note: "여러 별이 함께 보여요", wiki: "Mintaka" },
@@ -5970,7 +6059,7 @@ const STARS = [
   { id: 'pipup', ko: '고물자리 π', des: '고물자리 π', con: 'pup', ra: 7.28571, dec: -37.0975, V: 2.7, T: [3990, 4055], wiki: "Pi Puppis" },
   { id: 'tureis', ko: '고물자리 ρ', des: '고물자리 ρ', con: 'pup', ra: 8.12574, dec: -24.3043, V: 2.78, T: 6650, wiki: "Rho Puppis" },
   { id: 'azmidi', ko: '고물자리 ξ', des: '고물자리 ξ', con: 'pup', ra: 7.82157, dec: -24.8598, V: 3.35, T: 4712, wiki: "Xi Puppis" },
-  { id: 'arcturus', ko: '아크투르스', des: '목동자리 α', con: 'boo', ra: 14.26103, dec: 19.1822, V: -0.05, T: 4286, wiki: "Arcturus" },
+  { id: 'arcturus', ko: '아크투루스', des: '목동자리 α', con: 'boo', ra: 14.26103, dec: 19.1822, V: -0.05, T: 4286, wiki: "Arcturus" },
   { id: 'izar', ko: '이자르', des: '목동자리 ε', con: 'boo', ra: 14.74978, dec: 27.0742, V: 2.37, T: 4755, wiki: "Epsilon Bo\u00f6tis" },
   { id: 'muphrid', ko: '무프리드', des: '목동자리 η', con: 'boo', ra: 13.91141, dec: 18.3977, V: 2.68, T: 6161, wiki: "Eta Bo\u00f6tis" },
   { id: 'seginus', ko: '세기누스', des: '목동자리 γ', con: 'boo', ra: 14.53463, dec: 38.3082, V: 3.03, T: 7800, wiki: "Gamma Bo\u00f6tis" },
@@ -6284,6 +6373,30 @@ function drawRibbon(g, o) {
 function pointer(g, x, y, s, fill, strong) {
   return el('path', { class: 'rb-mark', d: `M${(x - s).toFixed(1)} ${(y - s * 1.55 - 1).toFixed(1)}H${(x + s).toFixed(1)}L${x.toFixed(1)} ${(y - 1).toFixed(1)}Z`, fill, stroke: strong ? 'var(--on-stage-1)' : null, 'stroke-width': strong ? 1.6 : null, 'stroke-linejoin': 'round' }, g);
 }
+/* 띠 위에 별과 이름표 놓기(v2.3): 별의 가로 자리(x)는 그대로 두고 줄(row, 0 = 띠 바로 위)과 이름표 가운데(tx)만 골라,
+   이름표끼리 또 이름표와 다른 별의 세로선이 겹치지 않게 한다. items = [{x, w}] → [{row, tx}], 놓을 수 없으면 null. loose = 세로선은 따지지 않음 */
+function placeTags(items, W, rows, r = 8, loose = false) {
+  const out = []; let left = 30000;
+  const ok = (a, b) => {
+    if (a.row === b.row) return (a.hi + 3 <= b.lo || b.hi + 3 <= a.lo) && Math.abs(a.x - b.x) > r * 2;
+    if (loose) return true;
+    const [up, low] = a.row > b.row ? [a, b] : [b, a];
+    return (up.x < low.lo - 2 || up.x > low.hi + 2) && Math.abs(up.x - low.x) > r * 0.8;
+  };
+  const rec = i => {
+    if (i === items.length) return true;
+    const { x, w } = items[i], cand = [], at = [0, -0.22, 0.22, -0.42, 0.42].map(f => x + f * w);
+    items.forEach((o, j) => { if (j !== i) at.push(o.x - 2.2 - w / 2, o.x + 2.2 + w / 2); });     // 이웃 별의 선에 딱 붙는 자리도 살핀다
+    for (let row = 0; row < rows; row++) for (const v of at) {
+      const tx = clamp(v, w / 2 + 3, W - w / 2 - 3);
+      if (Math.abs(tx - x) <= w / 2) cand.push({ x, row, tx, lo: tx - w / 2, hi: tx + w / 2, c: row * 2 + Math.abs(tx - x) / w * 3 });
+    }
+    cand.sort((a, b) => a.c - b.c);
+    for (const p of cand) if (--left > 0 && out.every(q => ok(p, q))) { out.push(p); if (rec(i + 1)) return true; out.pop(); }
+    return false;
+  };
+  return rec(0) ? out : null;
+}
 function ribbonSel(g, catId) { g.querySelectorAll('.rb-cat').forEach(t => t.classList.toggle('on', t.dataset.cat === catId)); }
 /* 별 한 개의 빛 번짐 그라데이션 */
 function haloStops(rg, c) {
@@ -6411,7 +6524,7 @@ class SkyScene extends PxScene {
   /* 화면 배치 */
   layout() {
     const { W, H } = this;
-    this.RH = this.o.ribbon ? clamp(Math.round(H * 0.16), 76, 86) : 0;
+    this.RH = this.o.ribbon ? 86 : 0;                       // v2.3: 76까지 줄면 띠 아래 끝 글자가 받침 선에 걸렸다
     const hy = Math.round((H - this.RH) * 0.5);
     this.hzRect.setAttribute('y', hy); this.hzRect.setAttribute('height', Math.max(0, H - this.RH - hy + 24));
     this.sizeStars();
@@ -6640,7 +6753,7 @@ class OrderScene extends PxScene {
   layout() {
     if (!this.W) return;
     const { W, H } = this, N = Math.max(1, this.o.ids.length);
-    this.RH = clamp(Math.round(H * 0.16), 76, 86);
+    this.RH = 86;
     this.pad = W < 520 ? 12 : 28;
     this.slotW = (W - this.pad * 2) / N;
     this.cy = Math.round((H - this.RH) * 0.42) + 8;
@@ -6829,7 +6942,7 @@ class ChartScene extends PxScene {
       if (x - hw < lastR + 6) continue;
       el('text', { class: 'rb-tick-t', x, y: ay + 15, 'font-size': fs - 1 }, g).textContent = t; lastR = x + hw;
     }
-    el('text', { class: 'rb-end', x: x0, y: ay + 32, 'font-size': fs - 1 }, g).textContent = '← 표면 온도 높다';
+    el('text', { class: 'rb-end', x: x0, y: ay + 32, 'font-size': fs - 1 }, g).textContent = textW('← 표면 온도 높다', 11) + textW('표면 온도(℃)', 11) / 2 + 8 > (x1 - x0) / 2 ? '← 높다' : '← 표면 온도 높다';   // 320px에서 가운데 글자와 겹치던 것(v2.3)
     el('text', { class: 'rb-end', x: (x0 + x1) / 2, y: ay + 32, 'text-anchor': 'middle', 'font-size': fs - 1 }, g).textContent = '표면 온도(℃)';
     el('text', { class: 'rb-end', x: x1, y: ay + 32, 'text-anchor': 'end', 'font-size': fs - 1 }, g).textContent = '낮다 →';
     // 고른 별 · 가리킨 별
@@ -6862,7 +6975,7 @@ class GlowScene extends PxScene {
     this.gRib = el('g', {}, this.svg);
     this.gRefs = el('g', {}, this.svg);
     this.gKnob = el('g', { class: 'slider-g', tabindex: 0, role: 'slider', 'aria-label': '표면 온도 — 띠를 끌거나 방향키로 바꿔요 (← 높게, → 낮게)' }, this.svg);
-    this.hid = uid('gh'); this.bid = uid('gb');
+    this.hid = uid('gh'); this.bid = uid('gb'); this.T0 = T_MIN; this.T1 = T_MAX;
     this.haloG = el('radialGradient', { id: this.hid }, this.defs);
     this.bodyG = el('radialGradient', { id: this.bid, cx: '40%', cy: '36%', r: '70%' }, this.defs);
     this.rainId = uid('rain');
@@ -6887,10 +7000,12 @@ class GlowScene extends PxScene {
     const b = this.star.place(ox + this.obj.cx * m.a, oy + this.obj.cy * m.d, this.obj.R * m.a);
     this.starBox = { x: (b.left - ox) / m.a, y: (b.top - oy) / m.d, s: b.size / m.a };
   }
+  /* 띠의 손잡이(끌기·방향키) — ‘별빛 온도 맞추기’(MatchScene)도 이 부품을 쓴다. 온도 범위는 T0·T1, locked면 움직이지 않는다 */
   bindSlider() {
-    const setFromEvent = e => { const r = this.svg.getBoundingClientRect(), x = (e.clientX - r.left) * this.W / r.width; this.setK(rbK(x, this.rx0, this.rx1, T_MIN, T_MAX)); };
+    const setFromEvent = e => { const r = this.svg.getBoundingClientRect(), x = (e.clientX - r.left) * this.W / r.width; this.setK(rbK(x, this.rx0, this.rx1, this.T0, this.T1)); };
     const start = e => {
-      e.preventDefault(); this.gKnob.focus({ preventScroll: true });
+      e.preventDefault(); if (this.locked) return;
+      this.gKnob.focus({ preventScroll: true });
       setFromEvent(e);
       const tgt = e.currentTarget; tgt.setPointerCapture && tgt.setPointerCapture(e.pointerId);
       const mv = ev => setFromEvent(ev), up = () => { tgt.removeEventListener('pointermove', mv); tgt.removeEventListener('pointerup', up); tgt.removeEventListener('pointercancel', up); if (this.o.onEnd) this.o.onEnd(); };
@@ -6900,11 +7015,21 @@ class GlowScene extends PxScene {
     this.startDrag = start;
     this.gKnob.addEventListener('pointerdown', start);
     this.gKnob.addEventListener('keydown', e => {
+      if (this.locked) return;
       const K = this.o.K, k = { ArrowLeft: 1.03, ArrowUp: 1.03, ArrowRight: 1 / 1.03, ArrowDown: 1 / 1.03, PageUp: 1.15, PageDown: 1 / 1.15 }[e.key];
       if (k) { e.preventDefault(); this.setK(K * k); if (this.o.onEnd) this.o.onEnd(); }
-      else if (e.key === 'Home') { e.preventDefault(); this.setK(T_MAX); if (this.o.onEnd) this.o.onEnd(); }
-      else if (e.key === 'End') { e.preventDefault(); this.setK(T_MIN); if (this.o.onEnd) this.o.onEnd(); }
+      else if (e.key === 'Home') { e.preventDefault(); this.setK(this.T1); if (this.o.onEnd) this.o.onEnd(); }
+      else if (e.key === 'End') { e.preventDefault(); this.setK(this.T0); if (this.o.onEnd) this.o.onEnd(); }
+      else if (e.key === 'Enter' && this.o.onEnter) { e.preventDefault(); this.o.onEnter(); }
     });
+  }
+  drawKnob(x, c) {
+    const kn = this.gKnob, { y, h } = this.band; kn.replaceChildren();
+    el('rect', { x: x - 22, y: y - 14, width: 44, height: h + 28, fill: 'transparent' }, kn);
+    el('line', { class: 'rb-needle', x1: x, x2: x, y1: y - 6, y2: y + h + 6 }, kn);
+    el('circle', { class: 'rb-knob', cx: x, cy: y + h / 2, r: h / 2 + 5 }, kn);
+    el('circle', { cx: x, cy: y + h / 2, r: h / 2 + 1, fill: c }, kn);
+    return kn;
   }
   layout() {
     if (!this.W) return;
@@ -6930,15 +7055,18 @@ class GlowScene extends PxScene {
     this.hitRect.onpointerdown = e => this.startDrag(e);
     // 대표 온도 이름표 (두 줄로 엇갈려 겹치지 않게)
     this.gRefs.replaceChildren();
-    const rows = [[], []];
+    const rows = [[], []], tags = [];
     for (const r of REFS) {
       const s = r.star ? STAR_BY[r.id] : null, K = s ? Kof(s) : r.C + 273.15, name = s ? s.ko : r.ko, x = this.rib.xOf(K), w = textW(name, fs - 1) + 8;
       const free = r => rows[r].every(q => Math.abs(q.x - x) > (q.w + w) / 2) && x - w / 2 > 2 && x + w / 2 < W - 2;
       const row = free(0) ? 0 : free(1) ? 1 : -1;
       if (row >= 0) rows[row].push({ x, w });
-      const y = bandY - 8 - Math.max(0, row) * (fs + 4);
+      tags.push({ r, name, K, x, row });
+    }
+    for (const { r, name, K, x, row } of tags) {
+      const y = bandY - 8 - Math.max(0, row) * (fs + 4), cross = row === 1 && rows[0].some(q => Math.abs(q.x - x) < q.w / 2 + 2);   // 윗줄 이름표의 선이 아랫줄 글자를 지나면 띠 쪽 짧은 눈금만(v2.3)
       const g = el('g', { class: 'ref-g', 'data-ref': r.id, role: 'button', tabindex: -1, 'aria-label': `${name} 온도로` }, this.gRefs);
-      el('line', { class: 'ref-l', x1: x, x2: x, y1: bandY - 4, y2: row >= 0 ? y + 3 : bandY - 8 }, g);
+      el('line', { class: 'ref-l', x1: x, x2: x, y1: cross ? bandY : bandY - 4, y2: cross ? bandY - 5 : row >= 0 ? y + 3 : bandY - 8 }, g);
       if (row >= 0) el('text', { class: 'ref-t', x, y: y, 'font-size': fs - 1 }, g).textContent = name;
       g.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); this.setK(K); if (this.o.onEnd) this.o.onEnd(); });
     }
@@ -6952,8 +7080,8 @@ class GlowScene extends PxScene {
     } else {
       const R = clamp(Math.min(W * 0.15, topH * 0.13), 22, 64);
       this.obj = { cx: R + 26, cy: R + 30, R };
-      this.read = { x: R * 2 + 56, y: 30 + 30, anchor: 'start' };
-      const sy0 = Math.max(R * 2 + 84, this.read.y + fs * 2 + 72), bars = topH - 90 - sy0 >= 50;   // 그래프는 읽기 글자 아래로 · 아주 작은 화면(320×640 등)은 비율 막대를 빼고 그래프를 남긴다
+      this.read = { x: R * 2 + 56, y: 66, anchor: 'start' };
+      const sy0 = Math.max(R * 2 + 84, this.read.y + fs * 2 + 70), bars = topH - 90 - sy0 >= 50;   // 그래프는 읽기 글자 아래로 · 아주 작은 화면(320×640 등)은 비율 막대를 빼고 그래프를 남긴다
       this.spec = { x0: 44, x1: W - 18, y0: sy0, y1: bars ? topH - 90 : topH - 30, bars };
     }
     this.placeStar();
@@ -6984,31 +7112,27 @@ class GlowScene extends PxScene {
     const g = this.gRead; g.replaceChildren();
     const cat = catOfK(K), C = round100(toC(K)), rd = this.read, big = this.port ? 30 : (this.W < 900 ? 34 : 40);
     const anc = rd.anchor, room = anc === 'start' ? this.W - 8 - rd.x : Math.min(rd.x, this.W - rd.x) * 2 - 16;   // 글자가 들어갈 폭
-    el('text', { class: 'gl-label', x: rd.x, y: rd.y - big - 6, 'text-anchor': anc, 'font-size': fs + 1 }, g).textContent = '표면 온도';
+    const head = el('text', { class: 'gl-label', x: rd.x, y: rd.y - big - 6, 'text-anchor': anc, 'font-size': fs + 1 }, g); head.textContent = '표면 온도';
     const t = el('text', { class: 'gl-big', x: rd.x, y: rd.y, 'text-anchor': anc, 'font-size': big }, g);
     t.textContent = `약 ${nf(C)}`;
     const unit = el('tspan', { class: 'gl-unit', dx: 4, 'font-size': big * 0.5 }, t); unit.textContent = '℃';
     const tw = t.getComputedTextLength(); if (tw > room) { const k = room / tw; for (const e of [t, unit]) e.style.fontSize = `${(parseFloat(getComputedStyle(e).fontSize) * k).toFixed(1)}px`; }   // 좁은 화면에서 넘치면 줄인다
+    head.setAttribute('y', (rd.y - parseFloat(getComputedStyle(t).fontSize) * 0.74 - 10).toFixed(1));   // 머리 글자는 실제 숫자 크기에 맞춰 위로(세로 화면에서 숫자에 닿던 것, v2.3)
     const inStar = K >= RB_T0 - 150;
     const cy2 = rd.y + fs + 14;
-    const chipT = inStar ? cat.ko : '달군 금속의 빛', cw = textW(chipT, fs + 2) + 30, chx = anc === 'middle' ? rd.x - cw / 2 : rd.x;
-    el('rect', { x: chx, y: cy2 - fs - 6, width: cw, height: fs + 14, rx: (fs + 14) / 2, fill: '#ffffff14' }, g);
-    el('circle', { cx: chx + 13, cy: cy2 - 1, r: 5.5, fill: c }, g);
-    el('text', { class: 'gl-cat', x: chx + 24, y: cy2 + 4, 'font-size': fs + 2 }, g).textContent = chipT;
+    const chipT = inStar ? cat.ko : '달군 금속의 빛', chip = el('rect', { y: cy2 - fs - 6, height: fs + 16, rx: (fs + 16) / 2, fill: '#ffffff14' }, g), cdot = el('circle', { cy: cy2 + 2, r: 5.5, fill: c }, g);
+    const ct = el('text', { class: 'gl-cat', y: cy2 + 8, 'font-size': fs + 2 }, g); ct.textContent = chipT;
+    const cw = ct.getComputedTextLength() + 36, chx = anc === 'middle' ? rd.x - cw / 2 : rd.x;             // 칩 너비는 실제 글자 폭으로(글자가 칩 오른쪽 끝에 닿던 것, v2.3)
+    chip.setAttribute('x', chx.toFixed(1)); chip.setAttribute('width', cw.toFixed(1)); cdot.setAttribute('cx', (chx + 13).toFixed(1)); ct.setAttribute('x', (chx + 24).toFixed(1));
     const near = [...STARS, SUN].filter(s => Math.abs(Math.log(Kof(s) / K)) < 0.05).sort((a,b)=>Math.abs(Kof(a)-K)-Math.abs(Kof(b)-K)||a.V-b.V).slice(0, 3).map(s => s.ko);
     const nt = !inStar ? (K < 1100 ? '빛이 약해 어두운 곳에서만 보여요' : '목록의 별보다 온도가 낮아요') : near.length ? `비슷한 온도의 별: ${near.join(', ')}` : '목록에 이 온도의 별은 없어요';
-    const sub = el('text', { class: 'gl-sub', x: rd.x, y: cy2 + fs + 16, 'text-anchor': anc, 'font-size': fs }, g); sub.textContent = nt;
+    const sub = el('text', { class: 'gl-sub', x: rd.x, y: cy2 + fs + 20, 'text-anchor': anc, 'font-size': fs }, g); sub.textContent = nt;
     // 좁은 화면에서 장면 밖으로 넘치면 글자를 12px까지 줄이고, 그래도 넘치면 덜 밝은 별 이름부터 뺀다
     const fs0 = parseFloat(getComputedStyle(sub).fontSize);
     for (let k = near.length; ; k--) { const tl = sub.getComputedTextLength(); if (tl <= room) break; const f = Math.max(12, fs0 * room / tl); sub.style.fontSize = `${f.toFixed(1)}px`; if (sub.getComputedTextLength() <= room + 1 || !inStar || k <= 1) break; sub.style.fontSize = ''; sub.textContent = `비슷한 온도의 별: ${near.slice(0, k - 1).join(', ')}`; }
     this.renderSpec();
     // 손잡이
-    const kn = this.gKnob; kn.replaceChildren();
-    const x = this.rib.xOf(K), { y, h } = this.band;
-    el('rect', { x: x - 22, y: y - 14, width: 44, height: h + 28, fill: 'transparent' }, kn);
-    el('line', { class: 'rb-needle', x1: x, x2: x, y1: y - 6, y2: y + h + 6 }, kn);
-    el('circle', { class: 'rb-knob', cx: x, cy: y + h / 2, r: h / 2 + 5 }, kn);
-    el('circle', { cx: x, cy: y + h / 2, r: h / 2 + 1, fill: c }, kn);
+    const kn = this.drawKnob(this.rib.xOf(K), c);
     kn.setAttribute('aria-valuemin', round100(toC(T_MIN))); kn.setAttribute('aria-valuemax', round100(toC(T_MAX))); kn.setAttribute('aria-valuenow', C);
     kn.setAttribute('aria-valuetext', `약 ${nf(C)} ℃, ${chipT}`);
     ribbonSel(this.gRib, inStar ? cat.id : null);
@@ -7306,7 +7430,7 @@ const MCQ = [
   { id: 'm4', tag: '온도와 빛의 색', q: '달군 쇠(약 700 ℃), 용광로 쇳물(약 1,500 ℃), 전구 필라멘트(약 2,500 ℃)가 빛을 내고 있다. 빛의 색이 붉은빛에 가장 가까운 것과 흰빛에 가장 가까운 것을 순서대로 고른 것은?', opts: ['용광로 쇳물, 달군 쇠', '달군 쇠, 용광로 쇳물', '전구 필라멘트, 달군 쇠', '전구 필라멘트, 용광로 쇳물', '달군 쇠, 전구 필라멘트'], a: 4, ex: '뜨거운 물체는 온도가 낮을수록 붉은빛에 가깝고, 온도가 높아질수록 노란빛·흰빛 쪽으로 바뀌어요. 온도가 가장 낮은 달군 쇠가 가장 붉고, 가장 높은 전구 필라멘트가 흰빛에 가장 가까워요.' },
   { id: 'm5', tag: '리겔과 베텔게우스', q: '오리온자리의 리겔은 청백색, 베텔게우스는 적색으로 보인다. 두 별에 대한 설명으로 옳은 것은?', opts: ['베텔게우스의 표면 온도가 리겔보다 높다.', '리겔의 표면 온도가 베텔게우스보다 높다.', '두 별의 표면 온도는 같다.', '두 별의 색이 다른 것은 지구에서 두 별까지의 거리가 다르기 때문이다.', '별의 색으로는 표면 온도를 비교할 수 없다.'], a: 1, ex: '표면 온도가 높은 별일수록 파란색을, 낮은 별일수록 붉은색을 띠어요. 청백색인 리겔(약 11,800 ℃)이 적색인 베텔게우스(약 3,000 ℃)보다 표면 온도가 높아요.' },
   { id: 'm6', tag: '표 해석', q: '표는 별 다섯 개의 색이다. 표면 온도가 가장 높은 별과 가장 낮은 별을 순서대로 고른 것은?', fig: () => figTable([['카펠라', '황색'], ['스피카', '청백색'], ['알데바란', '주황색'], ['시리우스', '백색'], ['안타레스', '적색']], ['별', '색']), opts: ['시리우스, 안타레스', '스피카, 알데바란', '스피카, 안타레스', '안타레스, 스피카', '카펠라, 알데바란'], a: 2, ex: '청백색인 스피카의 표면 온도가 가장 높고, 적색인 안타레스가 가장 낮아요. 표면 온도는 스피카 → 시리우스 → 카펠라 → 알데바란 → 안타레스 순서로 낮아져요.' },
-  { id: 'm7', tag: '태양과 비교', q: '시리우스(백색), 프로키온(황백색), 아크투르스(주황색), 베텔게우스(적색) 가운데 이 실험실에서 황색으로 분류한 태양보다 표면 온도가 높은 별을 모두 고른 것은?', opts: ['시리우스', '시리우스, 프로키온', '아크투르스, 베텔게우스', '시리우스, 프로키온, 아크투르스', '프로키온, 아크투르스, 베텔게우스'], a: 1, ex: '황색보다 표면 온도가 높은 색은 황백색·백색·청백색·청색이에요. 백색인 시리우스와 황백색인 프로키온이 태양(약 5,500 ℃)보다 표면 온도가 높아요.' },
+  { id: 'm7', tag: '태양과 비교', q: '시리우스(백색), 프로키온(황백색), 아크투루스(주황색), 베텔게우스(적색) 가운데 이 실험실에서 황색으로 분류한 태양보다 표면 온도가 높은 별을 모두 고른 것은?', opts: ['시리우스', '시리우스, 프로키온', '아크투루스, 베텔게우스', '시리우스, 프로키온, 아크투루스', '프로키온, 아크투루스, 베텔게우스'], a: 1, ex: '황색보다 표면 온도가 높은 색은 황백색·백색·청백색·청색이에요. 백색인 시리우스와 황백색인 프로키온이 태양(약 5,500 ℃)보다 표면 온도가 높아요.' },
   { id: 'm8', tag: '파랗게 보이는 까닭', q: '표면 온도가 높은 별이 파랗게 보이는 까닭으로 알맞은 것은?', opts: ['파란 빛만 내기 때문에', '붉은 빛을 파란 빛보다 많이 내기 때문에', '지구에서 가까이 있기 때문에', '별의 크기가 크기 때문에', '파란 빛을 붉은 빛보다 많이 내기 때문에'], a: 4, ex: '별빛에는 여러 색의 빛이 섞여 있어요. 표면 온도가 높은 별은 파란 빛을 붉은 빛보다 많이 내서 파랗게 보여요.' },
   { id: 'm9', tag: '빛이 고루 섞이면', q: '파란 빛, 초록 빛, 붉은 빛을 고루 내는 별은 어떤 색에 가깝게 보이는가?', opts: ['흰색', '파란색', '초록색', '붉은색', '검은색'], a: 0, ex: '세 가지 빛이 고루 섞이면 흰색에 가깝게 보여요. 그래서 초록 빛이 조금 더 많은 별도 초록색이 아니라 흰색에 가깝게 보여요.' },
   { id: 'm10', tag: '정리', q: '별의 색과 표면 온도에 대한 설명으로 옳지 않은 것은?', opts: ['별의 색은 표면 온도에 따라 다르다.', '청색 별은 적색 별보다 표면 온도가 높다.', '이 실험실의 색 분류에서 태양은 황색에 속한다.', '백색 별은 황색 별보다 표면 온도가 낮다.', '별의 색을 보면 표면 온도를 비교할 수 있다.'], a: 3, ex: '백색 별은 황색 별보다 표면 온도가 높아요. 표면 온도가 높은 쪽부터 청색 → 청백색 → 백색 → 황백색 → 황색 → 주황색 → 적색이에요.' },
@@ -7375,31 +7499,34 @@ const MINIS = {
 
 /* ── 원리 카드 그림 ── */
 class SpecFig extends PxScene {
-  constructor(host) { super(host, '온도가 다른 세 물체의 파장별 빛의 세기 곡선'); el('rect', { x: 0, y: 0, width: '100%', height: '100%', class: 'sky-bg' }, this.svg); this.g = el('g', {}, this.svg); this.fit(); }
+  constructor(host) { super(host, '온도가 다른 세 별의 파장별 빛의 세기 곡선'); el('rect', { x: 0, y: 0, width: '100%', height: '100%', class: 'sky-bg' }, this.svg); this.g = el('g', {}, this.svg); this.fit(); }
   layout() { this.render(); }
   recolor() { this.render(); }
   render() {
     if (!this.W) return;
     const { W, H } = this, g = this.g; g.replaceChildren();
-    const x0 = 28, x1 = W - 14, y0 = 20, y1 = H - 34, L0 = 250, L1 = 1100, xl = l => x0 + (x1 - x0) * (l - L0) / (L1 - L0);
+    const temps = ['rigel', 'sun', 'betelgeuse'].map(id => [Kof(STAR_BY[id]), STAR_BY[id].ko]);
+    // 곡선 이름은 그래프 위에 따로 적는다(좁은 카드에서 곡선과 겹쳐 읽기 어렵던 것, v2.3). 띠처럼 왼쪽 = 뜨거운 별, 자리가 모자라면 다음 줄로
+    let lx = 14, ly = 22;
+    for (const [K, ko] of temps) {
+      const t = `${ko} 약 ${cText(K)}`, w = 21 + textW(t, 13);
+      if (lx > 14 && lx + w > W - 8) { lx = 14; ly += 20; }
+      el('line', { x1: lx, x2: lx + 15, y1: ly - 4.5, y2: ly - 4.5, style: `stroke:${colK(K)};stroke-width:3;stroke-linecap:round` }, g);
+      el('text', { class: 'mini-t', x: lx + 21, y: ly }, g).textContent = t; lx += w + 14;
+    }
+    const x0 = 28, x1 = W - 14, y0 = ly + 28, y1 = H - 30, L0 = 250, L1 = 1100, xl = l => x0 + (x1 - x0) * (l - L0) / (L1 - L0);
     el('rect', { class: 'sp-dim', x: xl(L0), y: y0, width: xl(380) - xl(L0), height: y1 - y0 }, g);
     el('rect', { class: 'sp-dim', x: xl(750), y: y0, width: xl(L1) - xl(750), height: y1 - y0 }, g);
-    const temps = ['betelgeuse','sun','rigel'].map(id=>[Kof(STAR_BY[id]),STAR_BY[id].ko]);
-    let mx = 0; const curves = temps.map(([K]) => { const p = []; for (let l = L0; l <= L1; l += 10) { const v = planck(l, K); p.push([l, v]); } return p; });
-    curves.forEach(c => c.forEach(([, v]) => { mx = Math.max(mx, v); }));
-    curves.forEach((c, i) => {
-      const own = Math.max(...c.map(p => p[1]));
-      let d = ''; c.forEach(([l, v], j) => { d += `${j ? 'L' : 'M'}${xl(l).toFixed(1)} ${(y1 - (y1 - y0) * v / own).toFixed(1)}`; });
-      const col = colK(temps[i][0]);
-      el('path', { d, fill: 'none', stroke: col, 'stroke-width': 2.4 }, g);
-      let pk = c[0]; for (const p of c) if (p[1] > pk[1]) pk = p;
-      const lab = `${peakNm(temps[i][0])<L0?'← ':''}${temps[i][1]} 약 ${cText(temps[i][0])}`, px = Math.max(x0 + 4, Math.min(clamp(xl(pk[0]), x0 + 30, x1 - 60) + 4, x1 - textW(lab, 12) - 2));   // 좁은 카드에서 오른쪽 끝을 넘지 않게
-      el('text', { class: 'sp-t', x: px, y: y0 + 12 + i * 16, fill: col, style: `fill:${col}`, 'font-size': 12 }, g).textContent = lab;
-    });
+    for (const [K] of temps) {
+      const c = []; for (let l = L0; l <= L1; l += 10) c.push([l, planck(l, K)]);
+      const own = Math.max(...c.map(p => p[1])), col = colK(K);
+      el('path', { d: c.map(([l, v], j) => `${j ? 'L' : 'M'}${xl(l).toFixed(1)} ${(y1 - (y1 - y0) * v / own).toFixed(1)}`).join(''), fill: 'none', stroke: col, 'stroke-width': 2.4 }, g);
+      if (peakNm(K) < L0) el('text', { class: 'sp-t', x: x0 - 4, y: y0 - 7, style: `fill:${col};font-size:12px` }, g).textContent = '← 정점은 그래프 왼쪽 밖';
+    }
     el('path', { class: 'sp-axis', d: `M${x0} ${y0}V${y1}H${x1}` }, g);
-    el('text', { class: 'sp-band-t', x: (xl(380) + xl(750)) / 2, y: y1 + 16, 'font-size': 12 }, g).textContent = '눈에 보이는 빛';
-    el('text', { class: 'sp-band-t', x: (xl(L0) + xl(380)) / 2, y: y1 + 16, 'font-size': 11 }, g).textContent = '자외선';
-    el('text', { class: 'sp-band-t', x: (xl(750) + xl(L1)) / 2, y: y1 + 16, 'font-size': 11 }, g).textContent = '적외선';
+    el('text', { class: 'sp-band-t', x: (xl(380) + xl(750)) / 2, y: y1 + 17, 'font-size': 12 }, g).textContent = '눈에 보이는 빛';
+    el('text', { class: 'sp-band-t', x: (xl(L0) + xl(380)) / 2, y: y1 + 17, 'font-size': 11 }, g).textContent = '자외선';
+    el('text', { class: 'sp-band-t', x: (xl(750) + xl(L1)) / 2, y: y1 + 17, 'font-size': 11 }, g).textContent = '적외선';
   }
 }
 class RibbonFig extends PxScene {
@@ -7408,29 +7535,19 @@ class RibbonFig extends PxScene {
   recolor() { this.render(); }
   render() {
     if (!this.W) return;
-    const { W, H } = this, g = this.g; g.replaceChildren();
-    const R = drawRibbon(this.gR, { x0: 14, x1: W - 14, y: H * 0.56, h: 16, fs: 12 });
-    const ex = ['naos', 'spica', 'rigel', 'vega', 'procyon', 'sun', 'arcturus', 'betelgeuse'];
-    const rows = [[], []];
-    for (const id of ex) {
-      const s = STAR_BY[id], x = R.xOf(Kof(s)), w = textW(s.ko, 12) + 8;
-      // 이름표 자리: 별 바로 위 줄 → 한 줄 위. 두 줄 다 겹치면(좁은 카드) 이름표만 옆으로 조금 비켜 놓는다 — 별의 자리는 그대로
-      const free = (row, tx) => rows[row].every(q => Math.abs(q.x - tx) >= (q.w + w) / 2);
-      let best = null;
-      for (let row = 0; row < 2 && !(best && best.d === 0); row++) {
-        let tx = x;
-        for (let k = 0; k < 3; k++) { const q = rows[row].find(q => Math.abs(q.x - tx) < (q.w + w) / 2); if (!q) break; tx = q.x + (tx >= q.x ? 1 : -1) * ((q.w + w) / 2 + 1); }
-        tx = clamp(tx, w / 2 + 2, W - w / 2 - 2);
-        const d = Math.abs(tx - x);
-        if (free(row, tx) && d <= w / 2 && (!best || d < best.d)) best = { row, tx, d };
-      }
-      if (!best) best = { row: free(0, x) ? 0 : 1, tx: x, d: 0 };
-      const row = best.row, tx = best.tx; rows[row].push({ x: tx, w });
-      const y = R.o.y - 20 - row * 34, r = 7;
+    const { W, H } = this, g = this.g, x0 = 14, x1 = W - 14, r = 7, pitch = 34; g.replaceChildren();
+    // 이름표가 서로, 또 다른 별의 세로선과 겹치지 않는 자리를 찾는다(최대 4줄). 아주 좁은 카드에서 자리가 없으면 같은 색(청백색)이 둘인 스피카부터 뺀다 — 별의 자리는 그대로(v2.3)
+    let ex = ['naos', 'spica', 'rigel', 'vega', 'procyon', 'sun', 'arcturus', 'betelgeuse'], pos = null;
+    const most = clamp(Math.floor((H - 98) / pitch) + 1, 1, 4), items = () => ex.map(id => ({ x: rbX(Kof(STAR_BY[id]), x0, x1), w: textW(STAR_BY[id].ko, 13) + 4 }));
+    for (const cut of ['', 'spica', 'naos']) { ex = ex.filter(id => id !== cut); for (let n = Math.min(2, most); n <= most && !pos; n++) pos = placeTags(items(), W, n, r); if (pos) break; }
+    if (!pos) pos = placeTags(items(), W, most, r, true) || items().map(o => ({ row: 0, tx: o.x }));
+    const up = 45 + pitch * Math.max(...pos.map(p => p.row)), R = drawRibbon(this.gR, { x0, x1, y: Math.round((H - up - 47) / 2 + up), h: 16, fs: 12 });
+    ex.forEach((id, i) => { const s = STAR_BY[id], x = R.xOf(Kof(s)); el('line', { class: 'ref-l', x1: x, x2: x, y1: R.o.y - 20 - pos[i].row * pitch + r + 2, y2: R.o.y }, g); });
+    ex.forEach((id, i) => {
+      const s = STAR_BY[id], x = R.xOf(Kof(s)), y = R.o.y - 20 - pos[i].row * pitch;
       starGlyph(el('g', { transform: `translate(${x.toFixed(1)} ${y})` }, g), this.defs, colS(s), r, 2.6);
-      el('line', { class: 'ref-l', x1: x, x2: x, y1: y + r + 2, y2: R.o.y }, g);
-      el('text', { class: 'ref-t', x: tx, y: y - r - 6, 'font-size': 12 }, g).textContent = s.ko;
-    }
+      el('text', { class: 'ref-t', x: pos[i].tx, y: y - r - 6 }, g).textContent = s.ko;
+    });
   }
 }
 class ShareFig extends PxScene {
@@ -7473,7 +7590,7 @@ const THEORY = [
   {
     id: 'color', k: '별의 색', title: '별의 색과 표면 온도',
     def: '별의 색은 표면 온도에 따라 달라요. 표면 온도가 높은 별은 청색을, 표면 온도가 낮은 별은 적색을 띠어요.',
-    pts: ['표면 온도가 높은 쪽부터 청색(파란색) → 청백색 → 백색(흰색) → 황백색 → 황색(노란색) → 주황색 → 적색(붉은색)이에요.', '그래서 별의 색을 보면 별의 표면 온도를 비교할 수 있어요.', '색마다 이 실험실에서 찾아볼 수 있는 대표 별: 청색 나오스 · 청백색 리겔·스피카 · 백색 베가·시리우스 · 황백색 북극성·프로키온 · 황색 태양·카펠라 · 주황색 알데바란·아크투르스 · 적색 안타레스·베텔게우스', '태양은 표면 온도가 약 5,500 ℃(약 5,800 K)인 황색 별이에요. 교과서에서는 약 6,000 ℃로 어림하기도 해요.'],
+    pts: ['표면 온도가 높은 쪽부터 청색(파란색) → 청백색 → 백색(흰색) → 황백색 → 황색(노란색) → 주황색 → 적색(붉은색)이에요.', '그래서 별의 색을 보면 별의 표면 온도를 비교할 수 있어요.', '색마다 이 실험실에서 찾아볼 수 있는 대표 별: 청색 나오스 · 청백색 리겔·스피카 · 백색 베가·시리우스 · 황백색 북극성·프로키온 · 황색 태양·카펠라 · 주황색 알데바란·아크투루스 · 적색 안타레스·베텔게우스', '태양은 표면 온도가 약 5,500 ℃(약 5,800 K)인 황색 별이에요. 교과서에서는 약 6,000 ℃로 어림하기도 해요.'],
     link: '‘별자리의 별’ 화면에서 별을 누르면 아래 색-온도 띠에 그 별의 자리가 표시돼요.',
     fig: host => new RibbonFig(host),
   },
@@ -7492,6 +7609,412 @@ const THEORY = [
     link: '이 실험실의 온도는 영어 위키백과 각 별 문서에 실린 값(켈빈)을 섭씨로 바꿔 백의 자리에서 반올림했어요.',
   },
 ];
+
+/* ════════════════════════════════════════════════════════════════════
+   별빛 온도 맞추기 (v2.3, #match) — 별의 색만 보고 표면 온도를 맞히는 놀이
+   별마다: 예상(목표 별이 더 뜨거울까, 덜 뜨거울까) → 띠를 끌어 색 맞추기 → 이름·색 이름·표면 온도와 견주기.
+   다섯 별을 찾으면 모두 색-온도 띠 위에 놓인다. 위쪽 = 규칙, 가운데 = 장면(MatchScene), 아래쪽 = 조작판·동작.
+   ════════════════════════════════════════════════════════════════════ */
+
+/* ── 규칙 1: 두 색이 눈에 얼마나 달라 보이나 — CIEDE2000 색 차이(D65) ── */
+function labOf(hex) {
+  const [r, g, b] = hexLin(hex), f = t => (t > 216 / 24389 ? Math.cbrt(t) : (24389 / 27 * t + 16) / 116);
+  const x = f((0.4124564 * r + 0.3575761 * g + 0.1804375 * b) / 0.95047), y = f(0.2126729 * r + 0.7151522 * g + 0.072175 * b), z = f((0.0193339 * r + 0.119192 * g + 0.9503041 * b) / 1.08883);
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+}
+function de2000([L1, a1, b1], [L2, a2, b2]) {
+  const D = Math.PI / 180, p7 = v => v ** 7, k7 = 25 ** 7, Cb = (Math.hypot(a1, b1) + Math.hypot(a2, b2)) / 2;
+  const G = 0.5 * (1 - Math.sqrt(p7(Cb) / (p7(Cb) + k7))), A1 = (1 + G) * a1, A2 = (1 + G) * a2, C1 = Math.hypot(A1, b1), C2 = Math.hypot(A2, b2);
+  const hue = (b, a) => { const h = Math.atan2(b, a) / D; return h < 0 ? h + 360 : h; }, h1 = hue(b1, A1), h2 = hue(b2, A2), grey = C1 * C2 === 0;
+  let dh = grey ? 0 : h2 - h1; if (dh > 180) dh -= 360; else if (dh < -180) dh += 360;
+  let hm = h1 + h2; if (!grey) { hm /= 2; if (Math.abs(h1 - h2) > 180) hm += h1 + h2 < 360 ? 180 : -180; }
+  const dL = L2 - L1, dC = C2 - C1, dH = 2 * Math.sqrt(C1 * C2) * Math.sin(dh / 2 * D), L = (L1 + L2) / 2 - 50, C = (C1 + C2) / 2;
+  const T = 1 - 0.17 * Math.cos((hm - 30) * D) + 0.24 * Math.cos(2 * hm * D) + 0.32 * Math.cos((3 * hm + 6) * D) - 0.2 * Math.cos((4 * hm - 63) * D);
+  const sL = 1 + 0.015 * L * L / Math.sqrt(20 + L * L), sC = 1 + 0.045 * C, sH = 1 + 0.015 * C * T;
+  const rT = -2 * Math.sqrt(p7(C) / (p7(C) + k7)) * Math.sin(60 * D * Math.exp(-(((hm - 275) / 25) ** 2)));
+  return Math.sqrt((dL / sL) ** 2 + (dC / sC) ** 2 + (dH / sH) ** 2 + rT * (dC / sC) * (dH / sH));
+}
+const deltaE = (c1, c2) => de2000(labOf(c1), labOf(c2));
+
+/* ── 규칙 2: 채점 — 온도 숫자가 아니라 화면에 칠해진 두 색의 차이로 ──
+   ΔE00 1쯤이면 겨우 구별하고, 3을 넘으면 나란히 놓았을 때 다르다는 것을 누구나 알아본다.
+   3 이하 = 같은 색으로 쳐서 별점 3개(황색에서 온도 ±4 %, 청백색에서 −14~+21 %) · 8 이하 = 거의 같은 색 2개(황색 ±11 %) · 그 밖 1개.
+   색 이름을 켜고 맞히면 최대 2개 — 색을 구별하기 어려운 학생을 위해 색 이름만 같아도 2개를 준다 */
+const MT_N = 5, MT_SAME = 3, MT_NEAR = 8, MT_START = 18;
+function mtScore(id, K, hint) {
+  const s = STAR_BY[id], d = deltaE(colS(s), colK(K));
+  if (hint) return d <= MT_NEAR || catOfK(K).id === catOf(s).id ? 2 : 1;
+  return d <= MT_SAME ? 3 : d <= MT_NEAR ? 2 : 1;
+}
+
+/* ── 규칙 3: 문제 — 색마다 고유한 이름이 있는 별만 밝은 순으로 8개까지(태양은 황색에) ── */
+const MT_POOL = (() => {
+  const m = {};
+  for (const s of [...STARS, SUN]) if (!/자리 /.test(s.ko)) (m[catOf(s).id] = m[catOf(s).id] || []).push(s);
+  for (const k in m) m[k] = m[k].sort((a, b) => a.V - b.V).slice(0, 8).map(s => s.id);
+  return m;
+})();
+let MT = null, mtPrev = [], mtStampT = 0;
+const mtOne = a => a[Math.floor(Math.random() * a.length)];
+const mtMix = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+/* 1·2판 = 색이 뚜렷이 다른 적색·청백색, 3~5판 = 이웃한 색 주황·황·황백·백 가운데 셋. 바로 앞 놀이에 나온 별은 피하고, 다섯 별의 온도가 서로 7 %는 떨어지게 */
+function mtPick() {
+  let best = null;
+  for (let t = 0; t < 80; t++) {
+    const cats = [...mtMix(['red', 'bw']), ...mtMix(['orange', 'yellow', 'yw', 'white']).slice(0, 3)];
+    const ids = cats.map(c => { const p = MT_POOL[c].filter(id => !mtPrev.includes(id)); return mtOne(p.length ? p : MT_POOL[c]); });
+    const lk = ids.map(id => Math.log(Kof(STAR_BY[id]))).sort((a, b) => a - b), gap = Math.min(...lk.slice(1).map((v, i) => v - lk[i]));
+    if (!best || gap > best.gap) best = { ids, gap };
+    if (gap >= 0.07) break;
+  }
+  mtPrev = best.ids;
+  return best.ids;
+}
+/* 내 별의 처음 온도: 목표 별과 색이 뚜렷이 다르게(ΔE00 18~48). up = 목표 별이 더 뜨겁다(내 별은 더 낮은 온도에서 시작). 그 방향에 뚜렷이 다른 색이 없으면 반대쪽에서 */
+function mtStart(id, up) {
+  const Kt = Kof(STAR_BY[id]), ct = colK(Kt);
+  const find = dir => {
+    let best = { K: clamp(Kt * (dir ? 0.6 : 1.7), 3150, 36000), miss: 99 };
+    for (let t = 0; t < 60; t++) {
+      const K = Kt * Math.exp((dir ? -1 : 1) * (0.2 + Math.random() * 1.1)); if (K < 3150 || K > 36000) continue;
+      const d = deltaE(ct, colK(K)), miss = Math.max(MT_START - d, d - 48, 0);
+      if (miss < best.miss) best = { K, miss };
+      if (!miss) break;
+    }
+    return best;
+  };
+  const a = find(up); if (a.miss < 4) return a.K;
+  const b = find(!up); return (b.miss < a.miss ? b : a).K;
+}
+function mtDeal() {
+  const ids = mtPick(), dirs = mtMix([true, false, Math.random() < 0.5]);
+  const K0 = ids.map((id, i) => { const c = catOf(STAR_BY[id]).id; return mtStart(id, c === 'red' ? false : c === 'bw' ? true : dirs[i - 2]); });
+  const cat = !!(MT && MT.showCat);
+  MT = { ids, K0, got: [], showCat: cat };
+  mtRound(0);
+}
+function mtRound(n) { Object.assign(MT, { n, phase: 'predict', K: MT.K0[n], pred: null, predOK: false, up: false, tries: 0, first: 0, hint: MT.showCat, s: 0 }); }
+const mtTarget = () => STAR_BY[MT.ids[MT.n]];
+const mtSum = () => MT.got.reduce((a, g) => a + g.s, 0);
+const MT_SAY = '붉은 별일수록 표면 온도가 낮고, 푸른 별일수록 높아요.';
+const mtStars = n => '★'.repeat(n) + '☆'.repeat(3 - n);
+const mtNth = n => ['첫', '두', '세', '네', '다섯'][n] + ' 번째 별';
+const eunneun = s => /[가-힣]$/.test(s) && (s.charCodeAt(s.length - 1) - 0xac00) % 28 ? '은' : '는';
+
+/* ═══════════ 장면 ═══════════ */
+const MT_GLOW = 1.6;                      // 큰 별 둘레 빛 번짐의 넓이(반지름의 배수) — 넓으면 두 색의 이음매가 하늘까지 길게 보인다
+class MatchScene extends PxScene {
+  constructor(host, o) {
+    super(host, '별빛 온도 맞추기 — 큰 별의 왼쪽 반은 목표 별, 오른쪽 반은 내 별. 아래 색-온도 띠의 손잡이로 내 별의 온도를 바꿔요');
+    this.o = Object.assign({ K: 5000, onChange: null, onEnd: null, onEnter: null }, o);
+    this.T0 = RB_T0; this.T1 = RB_T1;
+    const bg = uid('sky'), sky = el('radialGradient', { id: bg, cx: '50%', cy: '30%', r: '80%' }, this.defs);
+    el('stop', { offset: 0, class: 'st-n0' }, sky); el('stop', { offset: 1, class: 'st-n1' }, sky);
+    el('rect', { x: 0, y: 0, width: '100%', height: '100%', fill: `url(#${bg})` }, this.svg);
+    const grad = p => { const id = uid(p); return el('radialGradient', { id, gradientUnits: 'userSpaceOnUse' }, this.defs); };
+    this.halo = [grad('mh'), grad('mh')]; this.ball = [grad('mb'), grad('mb')];
+    this.clip = [0, 1].map(() => { const c = el('clipPath', { id: uid('mc') }, this.defs); return { id: c.id, r: el('rect', { y: 0 }, c) }; });
+    this.gObj = el('g', { class: 'no-events' }, this.svg);
+    this.gBeam = el('g', { 'pointer-events': 'none' }, this.svg);
+    this.gRib = el('g', {}, this.svg);
+    this.gKnob = el('g', { class: 'slider-g', tabindex: 0, role: 'slider', 'aria-label': '내 별의 표면 온도 — 띠를 끌거나 방향키로 바꿔요 (← 높게, → 낮게)' }, this.svg);
+    this.gTop = el('g', { class: 'no-events', 'pointer-events': 'none' }, this.svg);
+    this.beamT = 1; this.pulseT = 1; this.endT = 99;
+    this.bindSlider();
+    this.fit();
+  }
+  glow(rg, c) { rg.replaceChildren(); for (let i = 0; i <= 6; i++) { const t = i / 6; el('stop', { offset: ((1 + (MT_GLOW - 1) * t) / MT_GLOW).toFixed(4), 'stop-color': c, 'stop-opacity': (0.4 * Math.pow(1 - t, 2.2)).toFixed(4) }, rg); } }
+  setK(K) { this.o.K = clamp(K, this.T0, this.T1); if (this.o.onChange) this.o.onChange(this.o.K); }
+  recolor() { this.layout(); }
+  /* 장면 안 글자: 크기는 style로(클래스의 크기를 덮는다), maxW를 넘으면 11px까지 줄인다 */
+  txt(g, cls, x, y, t, fs, anchor = 'middle', maxW = 0) {
+    const e = el('text', { class: cls, x: x.toFixed(1), y: y.toFixed(1), 'text-anchor': anchor, style: `font-size:${fs}px` }, g); e.textContent = t;
+    if (maxW) { const w = e.getComputedTextLength(); if (w > maxW) e.style.fontSize = `${Math.max(11, fs * maxW / w).toFixed(1)}px`; }
+    return e;
+  }
+  layout() {
+    if (!this.W) return;
+    const { W, H } = this, nar = W < 520, xl = W >= 1200 && H > 700, fs = nar ? 12 : xl ? 19 : 15, bh = nar ? 16 : xl ? 26 : 20;     // xl = 전자 칠판
+    this.nar = nar; this.xl = xl; this.planKey = ''; this.rx0 = nar ? 18 : 26; this.rx1 = W - this.rx0;
+    const y = H - (bh + fs * 2 + (nar ? 20 : 26));
+    this.band = { y, h: bh };
+    const rg = el('g', { 'pointer-events': 'none' });
+    this.gRib.replaceChildren(this.hitRect, rg);
+    this.rib = drawRibbon(rg, { x0: this.rx0, x1: this.rx1, y, h: bh, fs, plate: [6, y - (nar ? 32 : 38), W - 6, H - 6] });
+    rg.querySelectorAll('.rb-cat').forEach(t => { t.style.fontSize = `${fs}px`; }); rg.querySelectorAll('.rb-end').forEach(t => { t.style.fontSize = `${fs - 1}px`; });
+    for (const [k, v] of Object.entries({ x: this.rx0 - 10, width: this.rx1 - this.rx0 + 20, y: y - 16, height: bh + 32 })) this.hitRect.setAttribute(k, v);
+    this.hitRect.onpointerdown = e => this.startDrag(e);
+    const top = nar ? 46 : xl ? 84 : 66, bot = y - (nar ? 38 : 48), R = clamp(Math.min((bot - top) * 0.44, W * (nar ? (W > 420 ? 0.2 : 0.175) : 0.155)), 30, 230);
+    this.obj = { cx: Math.round(W / 2), cy: Math.round((top + bot) / 2), R };
+    const { cx, cy } = this.obj, RH = R * MT_GLOW;
+    for (const h of this.halo) { h.setAttribute('cx', cx); h.setAttribute('cy', cy); h.setAttribute('r', RH); }
+    for (const b of this.ball) { b.setAttribute('cx', cx); b.setAttribute('cy', cy); b.setAttribute('r', R); }
+    this.clip.forEach((c, i) => { c.r.setAttribute('x', i ? cx : 0); c.r.setAttribute('width', i ? W - cx : cx); c.r.setAttribute('height', H); });
+    this.pips = [0, 1, 2, 3, 4].map(i => ({ x: cx + (i - 2) * (nar ? 46 : xl ? 96 : 70), y: nar ? 17 : xl ? 32 : 24 }));
+    this.render();
+  }
+  /* 단계가 바뀔 때 움직임을 처음부터: reveal = 빛줄기가 띠로 내려오고, 맞으면 빛이 번진다 · end = 찾은 별이 차례로 띠에 놓인다 */
+  enter(phase) {
+    const rm = RM();
+    if (phase === 'reveal') { this.beamT = rm ? 1 : 0; this.pulseT = rm || MT.s < 2 ? 1 : 0; }
+    if (phase === 'end') this.endT = rm ? 99 : 0;
+    this.render();
+  }
+  step(dt) {
+    let busy = false;
+    if (this.beamT < 1) { this.beamT = Math.min(1, this.beamT + dt / 0.5); busy = true; }
+    if (this.pulseT < 1) { this.pulseT = Math.min(1, this.pulseT + dt / 0.9); busy = true; }
+    if (this.endT < 12) { this.endT += dt; busy = MT && MT.phase === 'end' && this.endT < MT.got.length * 0.42 + 1.6; if (!busy) this.endT = 99; busy = true; }
+    if (busy) this.render();
+    return busy;
+  }
+  render() {
+    if (!this.W || !this.rib || !MT) return;
+    this.o.K = MT.K;
+    this.gObj.replaceChildren(); this.gBeam.replaceChildren(); this.gTop.replaceChildren();
+    const end = MT.phase === 'end', open = MT.phase === 'reveal';
+    this.locked = end || open;
+    this.gKnob.setAttribute('display', end ? 'none' : 'inline'); this.gKnob.setAttribute('aria-disabled', this.locked);
+    this.hitRect.style.cursor = this.locked ? 'default' : 'ew-resize';
+    ribbonSel(this.gRib, !end && (open || MT.showCat) ? catOf(mtTarget()).id : null);
+    if (end) this.renderEnd(); else this.renderPlay(open);
+  }
+  renderPlay(open) {
+    const { W, nar, xl, band } = this, { cx, cy, R } = this.obj, s = mtTarget(), Kt = Kof(s), ct = colS(s), cm = colK(MT.K), g = this.gObj, xOf = this.rib.xOf;
+    // 두 반쪽: 온 원을 내 별 색으로 칠하고 왼쪽 반만 목표 별 색으로 덮는다 — 색이 같으면 이음매가 남지 않는다
+    [ct, cm].forEach((c, i) => { this.glow(this.halo[i], c); ballStops(this.ball[i], c); el('circle', { cx, cy, r: R * MT_GLOW, fill: `url(#${this.halo[i].id})`, 'clip-path': `url(#${this.clip[i].id})` }, g); });
+    el('circle', { cx, cy, r: R, fill: `url(#${this.ball[1].id})` }, g);
+    el('path', { d: `M${cx} ${cy - R}A${R} ${R} 0 0 0 ${cx} ${cy + R}Z`, fill: `url(#${this.ball[0].id})` }, g);
+    if (this.pulseT < 1) { const e = easeOut(this.pulseT); el('circle', { cx, cy, r: R * (1 + 0.55 * e), fill: 'none', stroke: ct, 'stroke-width': 10 * (1 - e) + 1, opacity: (0.75 * (1 - e)).toFixed(3) }, g); el('circle', { cx, cy, r: R, fill: 'var(--on-stage-1)', opacity: (0.28 * (1 - e)).toFixed(3) }, g); }
+    // 양쪽 이름표: 목표 별은 맞히기 전까지 이름과 온도를 숨긴다
+    const dx = R + (nar ? 12 : 36), room = cx - dx - (nar ? 6 : 14), mid = nar && W > 420, f = mid ? [16, 20, 16] : nar ? [14, 17, 13] : xl ? [26, 48, 25] : [19, 34, 18], ln = mid ? 26 : nar ? 21 : xl ? 54 : 38, cat = open || MT.showCat;
+    const side = (sg, head, temp, c, more) => {
+      const x = cx + sg * dx, an = sg < 0 ? 'end' : 'start', n = 1 + !!c + !!more; let y = cy - (n - 1) * ln * 0.42 - (nar ? 4 : 6);
+      this.txt(g, 'gl-label', x, y, head, open && sg < 0 ? f[0] + (nar ? 1 : 5) : f[0], an, room); if (open && sg < 0) g.lastChild.classList.add('gl-cat');
+      this.txt(g, 'gl-big', x, y += ln, temp, f[1], an, room);
+      if (c) this.txt(g, 'gl-cat', x, y += ln * 0.82, c, f[2], an, room);
+      if (more) this.txt(g, 'mt-star', x, y += ln * 0.88, more, nar ? 17 : xl ? 40 : 28, an, room);
+    };
+    side(-1, open ? s.ko : '목표 별', open ? `약 ${cText(Kt)}` : '약 ? ℃', cat ? catOf(s).ko : '', '');
+    side(1, '내 별', `약 ${cText(MT.K)}`, cat ? catOfK(MT.K).ko : '', open ? mtStars(MT.s) : '');
+    // 위: 다섯 판의 결과(찾은 별 색과 별점)
+    this.pips.forEach((p, i) => {
+      const got = MT.got[i], now = i === MT.n;
+      el('circle', { cx: p.x, cy: p.y, r: nar ? 6 : xl ? 11 : 8, fill: got ? colS(STAR_BY[got.id]) : 'none', stroke: now ? 'var(--on-stage-accent)' : got ? 'none' : 'var(--on-stage-3)', 'stroke-width': now ? 2.5 : 1.5, 'stroke-dasharray': got || now ? null : '3 3' }, g);
+      if (got) this.txt(g, 'mt-star', p.x, p.y + (nar ? 20 : xl ? 37 : 27), mtStars(got.s), nar ? 11 : xl ? 19 : 14);
+      else if (now) this.txt(g, 'gl-label', p.x, p.y + (nar ? 21 : xl ? 38 : 28), `${i + 1} / ${MT_N}`, nar ? 12 : xl ? 19 : 14);
+    });
+    // 띠: 앞에서 찾은 별은 작은 ▼, 손잡이 = 내 별
+    MT.got.forEach(o => { if (!(open && o.id === s.id)) pointer(this.gBeam, xOf(Kof(STAR_BY[o.id])), band.y - 1, nar ? 4.5 : 6, colS(STAR_BY[o.id])); });
+    const kn = this.drawKnob(xOf(MT.K), cm), C = round100(toC(MT.K));
+    kn.setAttribute('aria-valuemin', round100(toC(this.T0))); kn.setAttribute('aria-valuemax', round100(toC(this.T1))); kn.setAttribute('aria-valuenow', C); kn.setAttribute('aria-valuetext', `약 ${nf(C)} ℃, ${catOfK(MT.K).ko}`);
+    if (!open) return;
+    // 별빛이 띠의 제자리로 내려온다
+    const mx = xOf(Kt), x0 = cx - R * 0.4, y0 = cy + R * 0.92 + 8, ye = band.y - (nar ? 28 : 34), d = `M${x0.toFixed(1)} ${y0.toFixed(1)}C${x0.toFixed(1)} ${(y0 + (ye - y0) * 0.7).toFixed(1)} ${mx.toFixed(1)} ${(ye - (ye - y0) * 0.7).toFixed(1)} ${mx.toFixed(1)} ${ye.toFixed(1)}`;
+    const gl = el('path', { class: 'beam-glow', d, stroke: ct }, this.gBeam), bm = el('path', { class: 'beam', d, stroke: ct }, this.gBeam);
+    if (this.beamT < 1) { const len = bm.getTotalLength(), off = len * (1 - easeOut(this.beamT)); for (const p of [gl, bm]) { p.setAttribute('stroke-dasharray', `${len} ${len}`); p.setAttribute('stroke-dashoffset', off); } }
+    else {
+      const fn = nar ? 13 : xl ? 21 : 15, w = textW(s.ko, fn) / 2 + 10;
+      pointer(this.gTop, mx, band.y, nar ? 6.5 : 8, ct, true);
+      this.txt(this.gTop, 'star-name', clamp(mx, w, W - w), band.y - (nar ? 15 : 19), s.ko, fn);
+    }
+  }
+  /* 끝 그림의 자리 — 이름표끼리, 이름표와 다른 별의 세로선이 겹치지 않게. 이름표를 별 위에 두는 자리를 먼저 찾고(넓은 화면은 별을 크게),
+     없으면 붉은 별이 맨 위인 계단으로 놓고 이름표를 별 왼쪽에 둔다(왼쪽 별은 늘 더 낮은 단이라 선이 이름표를 지나지 않는다) */
+  endPlan(list) {
+    const { W, H, nar, xl, band } = this, key = [W, H, ...list.map(o => o.id)].join(); if (this.planKey === key) return this.plan;
+    const n = list.length, x = list.map(o => this.rib.xOf(Kof(o.st))), wide = (o, f1, f2) => Math.max(textW(o.st.ko, f1), textW(`약 ${cText(Kof(o.st))}`, f2));
+    const top = H < 340 && !nar ? 56 : xl ? 150 : H > 480 ? (nar ? 104 : 118) : nar ? 76 : 118; let plan = null;
+    for (const [r, f1, f2, lift, gap] of [[30, 28, 23, 90, 14], [22, 20, 17, 62, 11], [13, 17, 15, 24, 6], [7, 13, 12, 16, 6]].slice(xl ? 0 : H > 480 ? 1 : nar ? 3 : 2)) {
+      const items = list.map((o, k) => ({ x: x[k], w: wide(o, f1, f2) + 6 })), y0 = band.y - lift - r, pitch = r * 2 + f1 + f2 + gap + 6;
+      const most = Math.min(4, Math.floor((y0 - r - f1 - f2 - gap - top) / pitch) + 1);
+      for (let k = 1; k <= most && !plan; k++) { const p = placeTags(items, W, k, r); if (p) plan = { r, f1, f2, at: p.map((q, i) => ({ x: x[i], y: y0 - q.row * pitch, tx: q.tx, an: 'middle', y1: -r - gap - f2 - 2, y2: -r - gap })) }; }
+      if (plan) break;
+    }
+    if (!plan) {
+      const r = 7, f1 = 13, f2 = 12, y0 = band.y - 16 - r, pitch = Math.min(34, (y0 - top - 14) / Math.max(1, n - 1));
+      plan = { r, f1, f2, at: list.map((o, k) => {
+        const w = wide(o, f1, f2), L = x[k] - r - 7, R = (k ? x[k - 1] : W) - x[k] - r - 8, left = L >= w || L >= R, q = clamp((left ? L : R) / w, 0.9, 1);     // 왼쪽 끝 별은 자리가 넓은 쪽에, 모자라면 글자를 조금 줄여
+        return { x: x[k], y: y0 - (n - 1 - k) * pitch, tx: x[k] + (left ? -1 : 1) * (r + 5), an: left ? 'end' : 'start', y1: -2, y2: 12, q };
+      }) };
+    }
+    this.planKey = key; return this.plan = plan;
+  }
+  renderEnd() {
+    const { W, H, nar, xl, band } = this, g = this.gTop, n = MT.got.length, t = this.endT;
+    const list = MT.got.map((o, i) => ({ ...o, i, st: STAR_BY[o.id] })).sort((a, b) => Kof(a.st) - Kof(b.st));     // 붉은 별(낮은 온도)부터 차례로 놓는다
+    const { r, f1, f2, at: spot } = this.endPlan(list);
+    const at = spot.map((p, k) => ({ ...p, a: easeOut(clamp((t - k * 0.42) / 0.6, 0, 1)), v: clamp((t - k * 0.42 - 0.5) / 0.3, 0, 1), b: clamp((t - k * 0.42 - 0.45) / 0.6, 0, 1) }));
+    at.forEach(p => { if (p.v > 0) el('line', { class: 'ref-l', x1: p.x, x2: p.x, y1: p.y + r + 2, y2: band.y, opacity: p.v }, this.gBeam); });
+    list.forEach((o, k) => {
+      const p = at[k], q = this.pips[o.i], c = colS(o.st), x = q.x + (p.x - q.x) * p.a, y = q.y + (p.y - q.y) * p.a, r0 = nar ? 6 : xl ? 11 : 8, rr = r0 + (r - r0) * p.a;
+      starGlyph(el('g', { transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})` }, g), this.clearDefs(k), c, rr, 2.4, true);
+      if (p.b > 0 && p.b < 1) { const e = easeOut(p.b); el('circle', { cx: p.x, cy: p.y, r: r * (1 + 1.5 * e), fill: 'none', stroke: c, 'stroke-width': 2, opacity: (0.8 * (1 - e)).toFixed(3) }, g); }
+      if (p.v > 0) {
+const a = this.txt(g, 'star-name', p.tx, p.y + p.y1, o.st.ko, f1 * (p.q || 1), p.an), b = this.txt(g, 'star-temp', p.tx, p.y + p.y2, `약 ${cText(Kof(o.st))}`, f2 * (p.q || 1), p.an);
+        for (const e of [a, b]) e.setAttribute('opacity', p.v);
+      }
+    });
+    const o = clamp((t - n * 0.42 - 0.5) / 0.4, 0, 1); if (!o) return;
+    const h = el('g', { opacity: o }, g), cx = W / 2, low = H < 340, tall = nar && H > 480;
+    this.txt(h, 'mt-star', cx, tall ? 30 : nar ? 22 : low ? 21 : xl ? 48 : 34, `별점 ${mtSum()} / ${n * 3}`, tall ? 21 : nar || low ? 16 : xl ? 32 : 22);
+    if (nar) [MT_SAY.slice(0, MT_SAY.indexOf(',') + 1), MT_SAY.slice(MT_SAY.indexOf(',') + 2)].forEach((l, i) => this.txt(h, 'gl-cat', cx, tall ? 62 + i * 27 : 44 + i * 19, l, tall ? 19 : 14, 'middle', W - 20));
+    else this.txt(h, 'gl-cat', cx, low ? 45 : xl ? 100 : 74, MT_SAY, low ? 18 : xl ? 34 : 24, 'middle', W - 40);
+  }
+  /* 별 그림의 그라데이션이 다시 그릴 때마다 쌓이지 않게 별마다 묶음 하나를 비워 쓴다 */
+  clearDefs(k) { this.gd = this.gd || []; const d = this.gd[k] || (this.gd[k] = el('g', {}, this.defs)); d.replaceChildren(); return d; }
+}
+/* 손잡이는 ‘온도와 빛의 색’의 부품 그대로 */
+for (const m of ['bindSlider', 'drawKnob']) MatchScene.prototype[m] = GlowScene.prototype[m];
+
+/* ═══════════ 조작판 · 동작 ═══════════ */
+function mtMake(host) {
+  if (!MT) mtDeal();
+  return new MatchScene(host, {
+    K: MT.K,
+    onChange: K => {
+      MT.K = K;
+      const d = Math.log(K / MT.K0[MT.n]);
+      if (MT.phase === 'predict' && Math.abs(d) > 0.05) { mtPredict(d > 0); return; }     // 단추 대신 띠를 먼저 끌면 끈 쪽을 예상으로 본다
+      scenes.match.render(); syncChip();
+    },
+    onEnter: () => mtCheck(),
+  });
+}
+/* 화면 전체를 지금 단계에 맞춘다. focus: 자판으로 이어 갈 수 있게 다음에 누를 곳으로(다른 곳에 초점이 있으면 그대로) */
+function mtSync(focus) {
+  const a = document.activeElement, mine = !a || a === document.body || ['#quick', '#panel', '#stageMatch'].some(q => $(q).contains(a));
+  if (scenes.match) scenes.match.render();
+  if (S.screen !== 'match') return;
+  renderPanel(); syncAll();
+  if (focus && mine) { const e = $(focus); if (e) e.focus({ preventScroll: true }); }
+}
+function mtPredict(up) {
+  if (MT.phase !== 'predict') return;
+  MT.up = Kof(mtTarget()) > MT.K0[MT.n]; MT.predOK = up === MT.up; MT.phase = 'tune';
+  mtSync('#stageMatch .slider-g');
+}
+function mtStep(hot) {
+  if (MT.phase !== 'tune') return;
+  scenes.match.setK(MT.K * (hot ? 1.03 : 1 / 1.03)); syncObs();
+}
+function mtCheck() {
+  if (MT.phase === 'predict') { say('먼저 목표 별의 온도가 더 높을지 낮을지 골라요.'); return; }
+  if (MT.phase !== 'tune') return;
+  const s = mtScore(MT.ids[MT.n], MT.K, MT.hint); MT.tries++;
+  if (s < 2 && MT.tries === 1) { MT.first = s; MT.up = Kof(mtTarget()) > MT.K; mtSync('#stageMatch .slider-g'); return; }     // 별점 1개면 어느 쪽인지 알려 주고 한 번 더
+  mtReveal(s);
+}
+function mtReveal(s) {
+  MT.s = Math.max(s, MT.first); MT.phase = 'reveal';
+  MT.got.push({ id: MT.ids[MT.n], K: MT.K, s: MT.s, p: MT.predOK, h: MT.hint });
+  if (scenes.match) scenes.match.enter('reveal');
+  mtSync('[data-mt="next"]');
+}
+function mtNext() {
+  if (MT.phase !== 'reveal') return;
+  if (MT.n + 1 < MT_N) { mtRound(MT.n + 1); mtSync('[data-mt="up"]'); } else mtFinish();
+}
+/* 끝: 다섯 별을 다 찾았을 때만 기록하고 도장을 받는다. ‘여기까지만 하기’는 찾은 별만 모아 보여 준다 */
+function mtFinish() {
+  const full = MT.got.length === MT_N; MT.phase = 'end';
+  if (full) {
+    const sum = mtSum(), r = matchRec || { plays: 0, best: 0 };
+    matchRec = { plays: r.plays + 1, best: Math.max(r.best, sum), last: { sum, stars: MT.got } }; store.set('match', matchRec);
+    clearTimeout(mtStampT); mtStampT = setTimeout(mtStamp, RM() ? 400 : MT_N * 420 + 1100);     // 별이 다 놓인 뒤에
+  }
+  if (scenes.match) scenes.match.enter('end');
+  mtSync('[data-mt="again"]');
+  announce(MT_SAY);
+}
+function mtStamp() { mtStampT = 0; if (window.UnitNav && UnitNav.stamp) UnitNav.stamp('color'); }
+function mtAgain() {
+  if (mtStampT) { clearTimeout(mtStampT); mtStamp(); }                                          // 카드가 뜨기 전에 다시 시작해도 도장은 받는다
+  const card = $('.unav-card button'); if (card) card.click();                                  // 떠 있는 축하 카드가 새 놀이를 가리지 않게
+  mtDeal(); mtSync('[data-mt="up"]');
+}
+function mtAct(a) {
+  if (a === 'up' || a === 'down') mtPredict(a === 'up');
+  else if (a === 'hot' || a === 'cool') mtStep(a === 'hot');
+  else if (a === 'check') mtCheck();
+  else if (a === 'show') mtReveal(1);
+  else if (a === 'next') mtNext();
+  else if (a === 'stop' && MT.got.length) mtFinish();
+  else if (a === 'again') mtAgain();
+}
+function mtToggleCat() { MT.showCat = !MT.showCat; if (MT.showCat && (MT.phase === 'predict' || MT.phase === 'tune')) MT.hint = true; scenes.match.render(); mtBox(); syncAll(); }
+
+/* 장면 아래 빠른 단추 */
+function mtQuick() {
+  const b = (a, t, main) => `<button data-mt="${a}"${main ? ' class="main-action"' : ''}>${t}</button>`;
+  if (MT.phase === 'predict') return b('up', icon('left') + '더 높아요') + b('down', '더 낮아요' + icon('right'));
+  if (MT.phase === 'tune') return b('hot', icon('left') + '조금 높이기') + b('cool', '조금 낮추기' + icon('right')) + b('check', '이 온도예요', 1);
+  if (MT.phase === 'reveal') return b('next', MT.n + 1 < MT_N ? '다음 별' : '찾은 별 모아 보기', 1);
+  return b('again', '다시 하기', 1);
+}
+/* 어느 쪽인지 말해 주는 문장 — 색 이름은 말하지 않는다(보기 단추로만). MT.up은 예상하거나 ‘이 온도예요’를 누른 때에 정해 두고,
+   끄는 동안에는 바꾸지 않는다(문장이 바뀌는 자리로 답을 찾지 못하게) */
+const mtWay = () => `목표 별의 색이 ${MT.up ? '푸른' : '붉은'} 쪽에 더 가까워요.`;
+const mtDo = () => `온도를 더 ${MT.up ? '높여야' : '낮춰야'} 해요.`;
+function mtObs() {
+  if (!MT) return '';
+  const s = MT.phase === 'end' ? null : mtTarget();
+  if (MT.phase === 'predict') return `${MT.showCat ? `목표 별은 ${catOf(s).ko}, 내 별은 ${catOfK(MT.K).ko}이에요. ` : ''}목표 별은 내 별보다 표면 온도가 높을까요, 낮을까요?`;
+  if (MT.phase === 'tune') {
+    const go = MT.up ? '높여' : '낮춰';
+    if (MT.tries) return `아직 색이 달라요. ${mtWay()} ${mtDo()}`;
+    return MT.predOK ? `예상이 맞아요. 두 반쪽의 경계가 안 보일 때까지 온도를 ${go} 봐요.` : `예상과 달라요. 목표 별의 색이 ${MT.up ? '푸른' : '붉은'} 쪽에 더 가까우니 온도를 ${go} 봐요.`;
+  }
+  if (MT.phase === 'reveal') { const d = Math.abs(round100(toC(Kof(s))) - round100(toC(MT.K))); return `${s.ko}${eunneun(s.ko)} ${catOf(s).ko} 별이고, 표면 온도는 약 ${cText(Kof(s))}예요. ${d ? `내 온도와 약 ${nf(d)} ℃ 차이예요.` : '내 온도와 같아요.'}`; }
+  return `${MT.got.length === MT_N ? '다섯 별을 모두 찾았어요.' : `별 ${MT.got.length}개를 찾았어요.`} 다시 하면 새로운 별이 나와요.`;
+}
+/* 조작판의 안내 상자 — [머리, 설명, 덧붙임 HTML] */
+function mtSay() {
+  const s = MT.phase === 'end' ? null : mtTarget();
+  if (MT.phase === 'predict') return [`${mtNth(MT.n)} — 먼저 예상해요`, '두 별의 색을 견주어, 목표 별의 표면 온도가 내 별보다 높을지 낮을지 골라요.'];
+  if (MT.phase === 'tune') {
+    if (MT.tries) return ['아직 색이 달라요', `${mtWay()} ${mtDo()} 한 번 더 맞춰 볼 수 있어요.`, '<div class="row" style="margin-top:8px"><button class="btn small" data-mt="show">답 보고 넘어가기</button></div>'];
+    return [MT.predOK ? '예상이 맞아요' : '예상과 달라요', MT.up ? '목표 별의 색이 푸른 쪽에 더 가까웠어요. 푸른 별일수록 표면 온도가 높으니, 온도를 높여 색을 맞춰요.' : '목표 별의 색이 붉은 쪽에 더 가까웠어요. 붉은 별일수록 표면 온도가 낮으니, 온도를 낮춰 색을 맞춰요.'];
+  }
+  if (MT.phase === 'reveal') {
+    const Ct = round100(toC(Kof(s))), Cm = round100(toC(MT.K)), far = Kof(s) > 10000 && MT.s > 1 && Math.abs(Ct - Cm) >= 1000;
+    const same = MT.s === 3 ? '눈으로 구별하기 어려울 만큼 색이 같아요' : MT.hint ? (MT.s === 2 ? '색 이름을 보고 잘 찾았어요' : '색이 달라요') : MT.s === 2 ? '색이 거의 같아요' : '색이 달라요';
+    return [`<span class="mt-st" role="img" aria-label="별점 ${MT.s}개">${mtStars(MT.s)}</span> ${same}`, `${s.ko}(${s.des}) · ${catOf(s).ko} · 약 ${nf(Ct)} ℃. 내 온도는 약 ${nf(Cm)} ℃${Ct === Cm ? '예요.' : `로 ${MT.s > 1 ? '조금 ' : ''}${Cm > Ct ? '높았어요' : '낮았어요'}.`}${far ? ' 아주 뜨거운 별끼리는 온도가 꽤 달라도 색이 비슷해 보여요.' : ''}`];
+  }
+  const n = MT.got.length, right = MT.got.filter(g => g.p).length;
+  return [`예상 ${n}번 가운데 ${right}번 맞음`, matchRec ? `지금까지 가장 좋은 기록은 별점 ${matchRec.best} / ${MT_N * 3}예요.` : '다섯 별을 다 찾으면 기록이 남아요.'];
+}
+function mtBox() {
+  const b = $('#mtBox'); if (!b) return;
+  const [h, p, more] = mtSay();
+  b.className = 'result' + (MT.phase === 'end' || (MT.phase === 'reveal' && MT.s > 1) || (MT.phase === 'tune' && MT.predOK && !MT.tries) ? ' ok' : '');
+  b.innerHTML = `${h}<small>${p}</small>${more || ''}`;
+}
+function mtPanel() {
+  const rows = MT.got.map(g => { const s = STAR_BY[g.id]; return `<tr><td>${sw(s)}</td><td><b>${s.ko}</b><small>${catOf(s).ko}</small></td><td class="num">약 ${cText(Kof(s))}<small>내 온도 약 ${cText(g.K)}</small></td><td class="num mt-st" aria-label="별점 ${g.s}개">${mtStars(g.s)}</td></tr>`; }).join('');
+  return `<section class="sec"><div class="sec-h"><h3>별의 색으로 표면 온도 찾기</h3><button class="linkbtn" data-theory="color">${icon('book')}원리</button></div>
+      ${MT.phase === 'end' ? '' : '<p class="hint">큰 별의 왼쪽 반은 <b>목표 별</b>, 오른쪽 반은 <b>내 별</b>이에요. 아래 색 띠를 끌어 두 반쪽의 경계가 안 보이게 하고 ‘이 온도예요’를 눌러요.</p>'}<div id="mtBox" class="result"></div></section>
+    <section class="sec"><div class="sec-h"><h3>보기</h3></div>${tog('mtcat', MT.showCat, 'tag', '색 이름 보기', '켜고 맞히면 별점은 2개까지')}${emphTog()}</section>
+    <section class="sec"><div class="sec-h"><h3>찾은 별</h3><span class="mt-sum">${rows ? `별점 ${mtSum()} / ${MT.got.length * 3}` : ''}</span></div>${rows ? `<table class="rec mt-found"><caption class="sr-only">찾은 별 — 이름과 색, 표면 온도와 내 온도, 별점</caption><tbody>${rows}</tbody></table>` : '<p class="empty">맞힌 별의 이름과 표면 온도가 여기에 모여요.</p>'}</section>`;
+}
+function mtFoot() {
+  if (MT.phase === 'end') return `<button class="btn" data-go="compare">${icon('rank')}<span>색으로 온도 비교</span></button><button class="btn" data-go="mcq">${icon('checklist')}<span>확인 문제 풀기</span></button>`;
+  return `<button class="btn ghost" data-mt="stop"${MT.got.length ? '' : ' disabled'} title="지금까지 찾은 별만 띠에 모아 보고 마쳐요.">${icon('check')}<span>여기까지만 하기</span></button><button class="btn ghost" data-mt="again" title="새 별 다섯 개로 처음부터 다시 해요.">${icon('reset')}<span>처음부터 다시</span></button>`;
+}
+function mtChip() { return MT.phase === 'end' ? [null, `찾은 별 ${MT.got.length}개`] : [colK(MT.K), `${MT.n + 1} / ${MT_N} · 별점 ${mtSum()}`]; }
+/* 결과 저장 그림의 글 — 맞히기 전에는 답을 적지 않는다 */
+function mtStatus() {
+  const e = VIEW.emph ? '색 차이 강조' : '흑체 모형색', line = g => { const s = STAR_BY[g.id]; return `${s.ko} 약 ${cText(Kof(s))}(내 온도 약 ${cText(g.K)}) ${mtStars(g.s)}`; };
+  if (MT.phase === 'end') return { cond: `별빛 온도 맞추기 · 찾은 별 ${MT.got.length}개 · 별점 ${mtSum()} / ${MT.got.length * 3} · ${e}`, state: MT.got.map(line).join(' · ') };
+  const open = MT.phase === 'reveal';
+  return { cond: `별빛 온도 맞추기 · ${mtNth(MT.n)}(모두 ${MT_N}개) · ${e}`, state: open ? `${catOf(mtTarget()).ko} · ${line(MT.got[MT.got.length - 1])}` : `목표 별의 표면 온도를 찾는 중 · 내 별 약 ${cText(MT.K)}` };
+}
+/* 학습 리포트의 표 */
+function mtTableHtml() {
+  if (!matchRec || !matchRec.last) return '';
+  const { sum, stars } = matchRec.last;
+  return `<h3 class="pv-sub">별빛 온도 맞추기 (마지막에 한 놀이 · 별점 ${sum} / ${stars.length * 3}, 가장 좋은 기록 ${matchRec.best} / ${MT_N * 3})</h3><table class="pv-t"><thead><tr><th>별</th><th>색 이름</th><th>표면 온도</th><th>내가 맞춘 온도</th><th>높다·낮다 예상</th><th>별점</th></tr></thead><tbody>${stars.filter(g => STAR_BY[g.id]).map(g => { const s = STAR_BY[g.id]; return `<tr><td>${s.ko}</td><td>${catOf(s).ko}</td><td class="num">약 ${cText(Kof(s))}</td><td class="num">약 ${cText(g.K)}</td><td>${g.p ? '맞음' : '다름'}</td><td>${mtStars(g.s)}</td></tr>`; }).join('')}</tbody></table>`;
+}
 
 /* ════════════════════════════════════════════════════════════════════
    앱: 화면 · 조작판 · 별 목록 · 순서 맞히기 기록 · 탐구 질문 · 원리 카드 · 결과 저장 · 인쇄
@@ -7515,6 +8038,7 @@ const ICONS = {
   stars: '<path d="M6 6.5l.9 1.9 2 .3-1.5 1.4.4 2-1.8-1-1.8 1 .4-2L3.1 8.7l2-.3z"/><path d="M8.6 10.4 14 15M14 15l4-8"/><circle cx="14.4" cy="15.4" r="1.4"/><circle cx="18.3" cy="6.6" r="1.4"/>',
   rank: '<circle cx="5" cy="9" r="2.4"/><circle cx="12" cy="9" r="2.4"/><circle cx="19" cy="9" r="2.4"/><path d="M3 16.5h18M6.5 14.5 3 16.5l3.5 2"/>',
   thermo: '<path d="M10 14.5V5a2 2 0 0 1 4 0v9.5a4 4 0 1 1-4 0Z"/><path d="M12 9v7"/>',
+  halves: '<circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 0 0 17Z" fill="currentColor" fill-opacity=".4"/>',   // 별빛 온도 맞추기: 두 반쪽을 붙인 별
   pen: '<path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/>',
   checklist: '<path d="M10 6.5h10M10 12h10M10 17.5h10"/><path d="m3.6 6.5 1.4 1.4 2.4-2.8M3.6 12l1.4 1.4 2.4-2.8"/><circle cx="5.4" cy="17.5" r="1.5"/>',   // 확인 문제 탭(실험실 2 navQuiz와 같은 그림)
   x: '<path d="M6 6l12 12M18 6 6 18"/>',
@@ -7551,7 +8075,7 @@ const iga = s => /[가-힣]$/.test(s) && ((s.charCodeAt(s.length - 1) - 0xac00) 
 
 /* ── 저장: 학습 기록은 sessionStorage, 기기 설정(테마)만 localStorage ── */
 const KEY = n => `ssv-${LAB_ID}-${n}`;
-const LEARN_KEYS = ['answers', 'revisions', 'locks', 'hints', 'seen', 'orderRec', 'mcq'];
+const LEARN_KEYS = ['answers', 'revisions', 'locks', 'hints', 'seen', 'orderRec', 'mcq', 'match'];
 const store = {
   get(n, d) { try { const v = sessionStorage.getItem(KEY(n)); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
   set(n, v) { try { sessionStorage.setItem(KEY(n), JSON.stringify(v)); } catch (e) { } mirror(); },
@@ -7566,17 +8090,19 @@ function mirror() {
     // v2.1: 이 기기에 지난 기록이 있으면, 이 세션이 그 사본을 이어받기 전(‘지난 기록 이어하기’ 또는 이 세션의 답안·순서 기록·확인 문제 답)에는 덮지 않는다
     // (학번을 넣자마자 0.3초 뒤 덮여 ‘지난 기록 이어하기’를 눌러도 아무것도 불러오지 못하던 것). 이어받은 뒤(own)에는 지운 것도 그대로 옮긴다
     const own = sessionStorage.getItem(KEY('own')) === student.sid;
-    if (!own && !hasRec(b) && localStorage.getItem(key)) return;
+    // v2.3: 남길 기록이 없으면 빈 사본을 쓰지 않고, 이 세션의 사본이었으면 지운다(기록을 다 지웠는데도 다음에 ‘지난 기록’ 알림이 떠서 빈 것을 불러오던 것)
+    if (!hasRec(b)) { if (own) localStorage.removeItem(key); return; }
     localStorage.setItem(key, JSON.stringify(b)); sessionStorage.setItem(KEY('own'), student.sid);
   } catch (e) { } }, 300);
 }
-const hasRec = b => !!((b.orderRec || []).length || (b.mcq && b.mcq.ans && Object.keys(b.mcq.ans).length) || Object.values(b.answers || {}).some(v => v));   // askStudent의 ‘지난 기록’ 알림 조건과 같은 기준
+const hasRec = b => !!((b.orderRec || []).length || (b.match && b.match.plays) || (b.mcq && b.mcq.ans && Object.keys(b.mcq.ans).length) || Object.values(b.answers || {}).some(v => v));   // askStudent의 ‘지난 기록’ 알림 조건과 같은 기준
 
 /* ── 상태 ── */
 const SCREENS = [
   { id: 'sky', label: '별자리의 별', short: '별자리', icon: 'stars', title: '별의 색과 표면 온도', short2: '별자리의 별', stage: 'stageSky', ar: 0.92 },
   { id: 'compare', label: '색으로 온도 비교', short: '온도 비교', icon: 'rank', title: '별의 색으로 표면 온도 비교하기', short2: '색으로 온도 비교', stage: 'stageCompare', ar: 0.95 },
   { id: 'light', label: '온도와 빛의 색', short: '빛과 온도', icon: 'thermo', title: '뜨거운 물체의 온도와 빛의 색', short2: '온도와 빛의 색', stage: 'stageLight', ar: 0.78 },
+  { id: 'match', label: '별빛 온도 맞추기', short: '맞추기', icon: 'halves', title: '별빛 온도 맞추기', short2: '별빛 온도 맞추기', stage: 'stageMatch', ar: 1 },
   { id: 'mcq', label: '확인 문제', short: '문제', icon: 'checklist', title: '확인 문제' },
   { id: 'quiz', label: '탐구 질문', short: '탐구 질문', icon: 'pen', title: '탐구 질문' },
 ];
@@ -7588,7 +8114,8 @@ const CMP0 = { mode: 'order', set: 'winter5', ids: [], order: [], checked: false
 const LIT0 = { K: 5772 };
 const SKY = { ...SKY0, ...(store.get('sky', {})) }, CMP = { ...CMP0 }, LIT = { ...LIT0 };
 VIEW.emph = store.get('emph', true);
-let orderRec = store.get('orderRec', []);
+const loadOrder = () => store.get('orderRec', []).map(r => ({ ...r, order: (r.order || []).map(n => n === '아크투르스' ? '아크투루스' : n) }));   // v2.3: 별 이름 표기 통일 — 예전에 남긴 기록의 이름도
+let orderRec = loadOrder(), matchRec = store.get('match', null);                                   // matchRec: 별빛 온도 맞추기 {plays, best, last}
 let answers = store.get('answers', {}), revisions = store.get('revisions', {}), locks = store.get('locks', {}), hints = store.get('hints', {}), seen = store.get('seen', {});
 let mcq = null;                         // 확인 문제 {order, perm, cur, ans, done, round} — 불러오기는 ‘확인 문제’ 절(normMcq)
 const scenes = {}, minis = {};
@@ -7653,6 +8180,8 @@ function makeScene(id) {
     sc.mode = CMP.mode;
   } else if (id === 'light') {
     sc = new GlowScene(host, { K: LIT.K, onChange: K => { LIT.K = K; syncChip(); syncRefs(); }, onEnd: () => { syncObs(); syncPanel(); } });
+  } else if (id === 'match') {
+    sc = mtMake(host);
   }
   scenes[id] = sc;
   return sc;
@@ -7662,6 +8191,14 @@ function makeScene(id) {
 function renderTabs() {
   $('#tabs').innerHTML = SCREENS.map(s => `<button class="tab" role="tab" id="tab-${s.id}" aria-selected="${S.screen === s.id}" tabindex="${S.screen === s.id ? 0 : -1}" data-go="${s.id}">${icon(s.icon)}<span class="tl-long">${s.label}</span><span class="tl-short">${s.short}</span>${s.id === 'quiz' ? '<span class="badge num" id="qBadge"></span>' : ''}</button>`).join('');
   syncProgress();
+}
+/* 머리줄 맞춤(v2.3): 탭이 6칸이 되었고, 웹 글꼴이 막힌 기기에서는 글자가 넓어진다. 실제로 재서 넘치면 한 단계씩만 줄인다
+   f1 탭 안쪽 여백 → f2 단원 메뉴 글자 → f3 실험 이름 → f4 짧은 탭 이름 → f5 머리줄 간격 → f6 도움말·리포트 단추(R·H 키와 원리 카드 아래 단추로 엶) → f7 탭 더 좁게 → f8 ‘송쌤과학’ 글자 */
+function fitTop() {
+  const t = $('.top'), wide = !NARROW.matches, all = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7', 'f8'];
+  t.classList.remove(...all);
+  const over = () => t.scrollWidth > t.clientWidth || (wide && $('.spacer').getBoundingClientRect().width < 4);
+  for (const f of wide ? all : ['f8']) { if (!over()) break; t.classList.add(f); }
 }
 function go(id) {
   if (!SCREEN_BY[id]) id = 'sky';
@@ -7684,6 +8221,7 @@ function go(id) {
   flash = { text: '', until: 0 };
   syncAll();
 }
+const NARROW = matchMedia('(max-width:760px)');
 const isBench = () => !!(SCREEN_BY[S.screen] && SCREEN_BY[S.screen].stage);   // 실험 화면(무대가 있는 화면)인지 — 확인 문제·탐구 질문은 아님
 
 /* ═══════════ 별자리의 별 ═══════════ */
@@ -7699,12 +8237,18 @@ function refreshActions(){
   const sky=S.screen==='sky', light=S.screen==='light';
   $('#lookup').hidden=!sky;
   const q=$('#quick');
-  if(q.dataset.scene!==S.screen){
-    q.dataset.scene=S.screen;
+  // v2.3: 휴대폰에서 ‘온도 확인’이 조작판 맨 아래에 있어 장면에서 한 화면 넘게 내려가야 하던 것 → 장면 바로 아래로. 놀이는 단계마다 단추가 다르다
+  const order=S.screen==='compare'&&CMP.mode==='order'&&NARROW.matches, match=S.screen==='match'&&!!MT;
+  const kind=S.screen+(order?'-order':match?'-'+MT.phase+MT.n:'');
+  if(q.dataset.scene!==kind){
+    q.dataset.scene=kind;
     q.querySelectorAll('button').forEach(b=>b.remove());
     if(sky)q.insertAdjacentHTML('beforeend','<button data-cycle="-1" aria-label="이전 별">'+icon('left')+'</button><button data-cycle="1" aria-label="다음 별">'+icon('right')+'</button><button id="pin" class="main-action"></button><button id="study" title="이 별의 온도로 빛의 색 실험 열기">빛 분석</button>');
     if(light)q.insertAdjacentHTML('beforeend','<button data-step="up">'+icon('left')+'온도 높이기</button><button data-step="down">온도 낮추기'+icon('right')+'</button>');
+    if(order)q.insertAdjacentHTML('beforeend','<button id="qShuffle">'+icon('shuffle')+'다시 섞기</button><button id="qCheck" class="main-action"></button>');
+    if(match)q.insertAdjacentHTML('beforeend',mtQuick());
   }
+  if(order)setT($('#qCheck'),CMP.checked?'다시 확인':'온도 확인');
   if(sky){
     const b=$('#pin');b.disabled=!SKY.sel&&!referenceStar;
     b.setAttribute('aria-pressed',!!referenceStar);
@@ -7912,6 +8456,8 @@ function renderPanel() {
       announce('온도 '+nf(Math.round(LIT.K))+' K 적용');
     };
     syncRefs();
+  } else if (id === 'match') {
+    P.innerHTML = mtPanel(); mtBox();
   }
   renderPanelFoot();
   syncPanel();
@@ -7923,8 +8469,10 @@ function lightPic() {
 }
 function renderPanelFoot() {
   const F = $('#panelFoot'), id = S.screen;
+  if (id === 'match') { F.innerHTML = mtFoot(); return; }
   if (id === 'compare' && CMP.mode === 'order') {
     F.innerHTML = `<button class="btn" data-act="shuffle">${icon('shuffle')}<span>다시 섞기</span></button><button class="btn primary" data-act="check">${icon('check')}<span>${CMP.checked ? '다시 확인' : '온도 확인'}</span></button>`;
+    refreshActions();
   } else if (id === 'sky') {
     F.innerHTML = `<button class="btn ghost" data-act="reset" title="고른 하늘과 별, 보기를 처음 상태로 돌려요. 기록과 답안은 그대로예요.">${icon('reset')}<span>처음 하늘로</span></button>`;
   } else if (id === 'compare') {
@@ -7940,6 +8488,7 @@ function syncPanel() {
     if (k === 'emph') { t.setAttribute('aria-checked', VIEW.emph); const sm = t.querySelector('small'); if (sm) sm.textContent = VIEW.emph ? '교과서 색 띠처럼 진하게' : '흑체 모형으로 계산한 색'; }
     else if (k in SKY && S.screen === 'sky') t.setAttribute('aria-checked', !!SKY[k]);
     else if (k === 'names') t.setAttribute('aria-checked', CMP.names);
+    else if (k === 'mtcat') t.setAttribute('aria-checked', !!(MT && MT.showCat));
   });
   if (S.screen === 'light') syncRefs();
 }
@@ -7955,6 +8504,7 @@ function syncChip() {
     if (CMP.mode === 'order') { const set = SETS.find(x => x.id === CMP.set); t = CMP.set === 'con' ? `고른 별자리 · ${CON_BY[CMP.con].ko}` : set.ko; }
     else { const s = STAR_BY[CMP.sel]; t = s ? `${s.ko} · ${catOf(s).ko} · 약 ${cText(Kof(s))}` : `별 ${STARS.length}개와 태양`; if (s) col = colS(s); }
   } else if (S.screen === 'light') { col = colK(LIT.K); t = `약 ${cText(LIT.K)} · ${LIT.K >= RB_T0 - 150 ? catOfK(LIT.K).ko : '달군 금속의 빛'}`; }
+  else if (S.screen === 'match' && MT) [col, t] = mtChip();
   const d = c.querySelector('.dot'); d.style.background = col || ''; setT(c.querySelector('span'), t);
 }
 function obsText() {
@@ -7975,6 +8525,7 @@ function obsText() {
     if (K < 1100) return '온도가 낮아 빛이 약해요 — 띠를 왼쪽으로 끌어 온도를 높여 보세요.';
     return '온도가 높아질수록 빛의 세기가 가장 큰 파장이 짧아져요.';
   }
+  if (S.screen === 'match') return mtObs();
   return '';
 }
 function syncObs() { setT($('#obs'), obsText()); }
@@ -7987,7 +8538,7 @@ function toggleView(k) {
     for (const id in minis) { const sc = minis[id].sc; if (sc.recolor) sc.recolor(); else if (sc.render) sc.render(); }
     theoryFigs.forEach(f => f.recolor && f.recolor());
     if (S.screen === 'sky') { syncPick(); renderList(); }
-    if (S.screen === 'compare' || S.screen === 'light') renderPanel();
+    if (S.screen === 'compare' || S.screen === 'light' || S.screen === 'match') renderPanel();
     syncChip();
     say(VIEW.emph ? '색 차이를 강조했어요 — 교과서 색 띠처럼 진하게 칠했어요.' : '흑체 모형으로 계산한 색이에요. 밝기는 따로 조절했어요.');
     syncPanel(); return;
@@ -7995,6 +8546,8 @@ function toggleView(k) {
   if (S.screen === 'sky') {
     SKY[k] = !SKY[k]; saveSky();
     scenes.sky.setOpts({ [k]: SKY[k] });
+  } else if (k === 'mtcat') {
+    mtToggleCat(); return;
   } else if (k === 'names') {
     CMP.names = !CMP.names; scenes.compare.setNames(CMP.names);
   }
@@ -8137,7 +8690,7 @@ function saveMcq() { if (mcqN() || mcq.round > 1) store.set('mcq', mcq); }      
 function buildMcq() {
   const total = mcq.order.length, right = mcq.order.filter(id => mcq.ans[id] === MCQ_BY[id].a).length;
   const dots = mcq.order.map((id, i) => { const a = mcq.ans[id], st = a == null ? '' : a === MCQ_BY[id].a ? 'ok' : 'bad'; return `<button class="qdot ${st}${i === mcq.cur && !mcq.done ? ' cur' : ''}" data-jump="${i}" aria-label="${i + 1}번 문제${st === 'ok' ? ' · 맞음' : st === 'bad' ? ' · 틀림' : ''}"${i === mcq.cur && !mcq.done ? ' aria-current="step"' : ''}>${i + 1}</button>`; }).join('');
-  const head = `<div class="quiz-head"><div><h2>확인 문제</h2><p>별의 색과 표면 온도를 ${total}문제로 확인해요. 숫자 키 <kbd>1</kbd>~<kbd>5</kbd>로도 고를 수 있어요.</p></div>
+  const head = `<div class="quiz-head"><div><h2>확인 문제</h2><p>별의 색과 표면 온도를 ${total}문제로 확인해요.<span class="kbd-only"> 숫자 키 <kbd>1</kbd>~<kbd>5</kbd>로도 고를 수 있어요.</span></p></div>
     <div class="qz-score"><span>맞힌 문제</span><b class="num">${right}</b><span class="num">/ ${total}</span></div></div><nav class="qdots" aria-label="문제 번호">${dots}</nav>`;
   let body;
   if (mcq.done) {
@@ -8216,17 +8769,19 @@ function openHelp() {
     <li><b>색으로 온도 비교</b> — ‘순서 맞히기’: 별의 색만 보고 표면 온도가 높은 별부터 왼쪽에 놓은 뒤 ‘온도 확인’을 눌러요. 빛줄기가 엇갈리지 않으면 순서가 맞아요. ‘모든 별 한눈에’: 모든 별을 표면 온도 순으로 늘어놓은 그림이에요.</li>
     <li><b>두 별 비교</b> — 첫 별을 선택하고 ‘기준별 고정’을 누르세요. ‘별 찾기’에서 다른 계절의 별을 선택해도 기준은 유지돼요. 온도 차이는 반올림 전 대표값으로 계산해요. ‘빛 분석’을 누르면 선택한 별의 온도로 실험할 수 있어요.</li>
     <li><b>온도와 빛의 색</b> — 띠를 끌어 뜨거운 물체의 온도를 바꾸며 빛의 색과 ‘파장별 빛의 세기’가 어떻게 달라지는지 봐요.${CAN3D ? ' 공 모양으로 그린 뜨거운 물체는 끌어서 돌려 볼 수 있어요.' : ''}</li>
+    <li><b>별빛 온도 맞추기</b> — 이름을 숨긴 별의 색을 보고 표면 온도를 찾아요. 내 별보다 온도가 높을지 낮을지 먼저 예상하고, 색 띠를 끌어 두 반쪽의 경계가 안 보이게 한 다음 ‘이 온도예요’를 눌러요. 다섯 별을 찾으면 모두 색-온도 띠에 놓여요. 별점은 온도 숫자가 아니라 화면에 보이는 두 색이 얼마나 다른지로 매겨요. 색을 구별하기 어려우면 ‘색 이름 보기’를 켜요.</li>
     <li><b>확인 문제</b> — 객관식 10문제예요. 보기를 누르면 바로 채점하고 해설을 보여 줘요.</li>
     <li><b>탐구 질문</b> — 간이 실험을 해 보고 내 문장으로 답해요. 모범 답안을 열면 처음 답안 잠금 · 아래에 다시 쓰기.</li></ol>
     <h3>단축키</h3>
-    <p class="keys"><kbd>F</kbd> 전체화면(나가기 <kbd>Esc</kbd>) · <kbd>D</kbd> 다크/라이트 · <kbd>H</kbd> 도움말 · <kbd>R</kbd> 학습 리포트 · <kbd>C</kbd> 결과 저장(실험 화면) · 별자리의 별: <kbd>←</kbd> <kbd>→</kbd> 목록의 앞·뒤 별 · 순서 맞히기: 별을 Tab으로 고른 뒤 <kbd>←</kbd> <kbd>→</kbd>로 옮기기 · 온도와 빛의 색: 띠를 고른 뒤 <kbd>←</kbd> 온도 높게, <kbd>→</kbd> 낮게 · 확인 문제: <kbd>1</kbd>~<kbd>5</kbd> 보기 고르기</p>
+    <p class="keys"><kbd>F</kbd> 전체화면(나가기 <kbd>Esc</kbd>) · <kbd>D</kbd> 다크/라이트 · <kbd>H</kbd> 도움말 · <kbd>R</kbd> 학습 리포트 · <kbd>C</kbd> 결과 저장(실험 화면) · 별자리의 별: <kbd>←</kbd> <kbd>→</kbd> 목록의 앞·뒤 별 · 순서 맞히기: 별을 Tab으로 고른 뒤 <kbd>←</kbd> <kbd>→</kbd>로 옮기기 · 온도와 빛의 색: 띠를 고른 뒤 <kbd>←</kbd> 온도 높게, <kbd>→</kbd> 낮게 · 별빛 온도 맞추기: <kbd>←</kbd> <kbd>→</kbd> 온도 높이기·낮추기, 띠의 손잡이에서 <kbd>Enter</kbd> 이 온도예요 · 확인 문제: <kbd>1</kbd>~<kbd>5</kbd> 보기 고르기</p>
     <h3>결과 저장</h3>
     <p>실험 화면 오른쪽 위 ‘결과 저장’(<kbd>C</kbd>)을 누르면 지금 보이는 장면과 조건·결과가 담긴 PNG 한 장이 기기의 다운로드 폴더에 저장돼요(iPad는 저장 확인 창이 떠요).</p>
     <h3>모형의 조건과 한계</h3>
     <ul><li>별의 표면 온도는 영어 위키백과 각 별 문서에 실린 유효 온도(켈빈, 문서가 인용한 논문 값 · 2026년 9월 확인)를 섭씨로 바꿔(− 273) 백의 자리에서 반올림했어요. 베텔게우스만 교과서 그림 값(약 3,300 K)을 썼어요. 자료마다 수백 ℃쯤 다를 수 있어요.</li>
     <li>두 별이 함께 보이는 카펠라, 온도가 변하는 메크부다, 빠르게 자전해 극과 적도의 온도가 다른 베가·알타이르·오카브·나오스는 온도 범위의 가운데 값을 대표로 썼어요.</li>
-    <li>색 이름의 경계는 청색 30,000 ℃ · 청백색 10,500 ℃ · 백색 7,000 ℃ · 황백색 5,700 ℃ · 황색 4,650 ℃ · 주황색 3,600 ℃로 잡았어요. 교과서 예시 별(나오스·스피카·리겔·알타이르·베가·시리우스·프로키온·북극성·태양·카펠라·아크투르스·알데바란·베텔게우스·안타레스)이 교과서의 색 이름과 모두 맞아요. 경계는 자료마다 조금씩 달라요.</li>
+    <li>색 이름의 경계는 청색 30,000 ℃ · 청백색 10,500 ℃ · 백색 7,000 ℃ · 황백색 5,700 ℃ · 황색 4,650 ℃ · 주황색 3,600 ℃로 잡았어요. 교과서 예시 별(나오스·스피카·리겔·알타이르·베가·시리우스·프로키온·북극성·태양·카펠라·아크투루스·알데바란·베텔게우스·안타레스)이 교과서의 색 이름과 모두 맞아요. 경계는 자료마다 조금씩 달라요.</li>
     <li>‘색 차이 강조’를 켜면 교과서의 색 띠처럼 색을 진하게 칠해요. 끄면 온도로 계산한 실제 별빛에 가까운 색(흑체 빛을 사람 눈의 색 감각으로 바꾼 값)이 나오는데, 실제 별빛은 생각보다 옅은 색이에요.</li>
+    <li>‘별빛 온도 맞추기’에서 아주 뜨거운 별끼리는 온도가 많이 달라도 색이 비슷해 보여요. 그래서 색만으로는 별의 표면 온도를 대강 짐작할 수 있어요. 두 별은 색만 견주게 같은 크기로 그렸어요.</li>
     <li>별의 크기는 겉보기 등급(밝기)에 따라 그렸고, 실제 별의 크기와는 관계가 없어요. 별자리 선은 모양을 알아보기 쉽게 이은 것이에요.</li>
     <li>하늘 그림은 위가 북쪽, 왼쪽이 동쪽인 별자리 지도 방향이에요. 고물자리는 우리나라에서 남쪽 지평선 가까이 낮게 보여요.</li>
     <li>‘온도와 빛의 색’의 그래프는 온도만으로 빛이 정해지는 이상적인 뜨거운 물체(흑체)의 빛을 플랑크 식으로 계산하고, 온도마다 표시 구간(250~1,100 nm)의 최대 세기를 1로 맞춰 모양만 비교해요. 화살표는 실제 정점이 그래프 밖에 있다는 뜻이에요. 달군 쇠·열선·유리처럼 색 이름은 비교하는 대상끼리 붙인 이름이라, 같은 ‘붉은빛’이라도 실제 온도는 다를 수 있어요.</li>
@@ -8249,6 +8804,7 @@ function learnSummary() {
   const items = [];
   if (student.sid || student.name) items.push('학번·이름');
   if (orderRec.length) items.push(`순서 맞히기 기록 ${orderRec.length}개`);
+  if (matchRec) items.push(`별빛 온도 맞추기 기록 ${matchRec.plays}번`);
   if (mcqN()) items.push(`확인 문제 답 ${mcqN()}개`);
   if (Object.values(answers).some(v => v)) items.push('처음 쓴 답안');
   if (Object.values(revisions).some(v => v)) items.push('다시 쓴 답안');
@@ -8266,7 +8822,7 @@ function confirmWipe(swap) {
     onOpen: () => {
       $('#wipeYes').onclick = () => {
         LEARN_KEYS.forEach(k => store.del(k)); store.del('student'); store.del('sky'); store.del('own');
-        orderRec = []; answers = {}; revisions = {}; locks = {}; hints = {}; seen = {};
+        orderRec = []; matchRec = null; MT = null; clearTimeout(mtStampT); mtStampT = 0; answers = {}; revisions = {}; locks = {}; hints = {}; seen = {};
         mcq = newMcq(false); $('#mcq').innerHTML = '';
         student = { sid: '', name: '', asked: false, keep: false };
         Object.keys(minis).forEach(k => { minis[k].sc.destroy(); delete minis[k]; });
@@ -8295,12 +8851,12 @@ function askStudent(purpose, cb) {
       const done = withName => {
         const sid = $('#sidIn').value.trim(), name = $('#nameIn').value.trim(), keep = $('#keepIn').checked;
         if (withName && need && (!sid || !name)) { $('#sidMsg').textContent = '리포트에는 학번과 이름이 모두 필요해요.'; return; }
-        const hadP = keep && sid && (() => { try { return localStorage.getItem(KEY('p-' + sid)); } catch (e) { return null; } })();
+        const hadP = keep && sid && (() => { try { const b = JSON.parse(localStorage.getItem(KEY('p-' + sid)) || 'null'); return !!b && hasRec(b); } catch (e) { return false; } })();   // 빈 사본이면 알리지 않는다(v2.3)
         student = { sid: withName ? sid : '', name: withName ? name : '', asked: true, keep: keep && withName && !!sid };
         store.set('student', student);
         closeModal();
-        if (hadP && !orderRec.length && !mcqN() && !Object.values(answers).some(v => v)) toast('이 기기에 남긴 지난 기록이 있어요.', { action: '지난 기록 이어하기', onAction: () => restoreKept(sid) });
-        cb();
+        const note = () => { if (hadP && !hasRec({ orderRec, mcq, answers, match: matchRec })) toast('이 기기에 남긴 지난 기록이 있어요.', { action: '지난 기록 이어하기', onAction: () => restoreKept(sid) }); };
+        if (need) { note(); cb(); } else { cb(); setTimeout(note, 2900); }     // 결과 저장은 ‘저장했어요’ 알림이 0.1초 만에 덮어 누를 수 없었다 — 그 알림이 끝난 뒤에(v2.3)
       };
       $('#sidOk').onclick = () => done(true);
       const nn = $('#noName'); if (nn) nn.onclick = () => done(false);
@@ -8314,7 +8870,7 @@ function restoreKept(sid) {
     const b = JSON.parse(localStorage.getItem(KEY('p-' + sid)) || '{}');
     LEARN_KEYS.forEach(k => { if (b[k] != null) sessionStorage.setItem(KEY(k), JSON.stringify(b[k])); });
     sessionStorage.setItem(KEY('own'), sid);          // 이 세션이 사본을 이어받음(mirror)
-    orderRec = store.get('orderRec', []);
+    orderRec = loadOrder(); matchRec = store.get('match', null);
     answers = store.get('answers', {}); revisions = store.get('revisions', {}); locks = store.get('locks', {}); hints = store.get('hints', {}); seen = store.get('seen', {});
     mcq = normMcq(store.get('mcq', null));
     quizBuilt = false; Object.keys(minis).forEach(k => { minis[k].sc.destroy(); delete minis[k]; });
@@ -8371,6 +8927,7 @@ function statusLines() {
     const s = STAR_BY[CMP.sel];
     return { cond: `모든 별 한눈에 · 별 ${STARS.length}개와 태양 · 강조: ${CMP.hl ? CON_BY[CMP.hl].ko : '없음'}`, state: s ? `고른 별: ${s.ko} — ${catOf(s).ko} · 표면 온도 약 ${cText(Kof(s))} (${kText(s)})` : '색 이름: ' + CATS.map(c => `${c.ko} 약 ${catRangeText(c)}`).join(' · ') };
   }
+  if (S.screen === 'match') return mtStatus();
   const sh = bandShares(LIT.K);
   return {
     cond: `뜨거운 물체의 온도 약 ${cText(LIT.K)} (${nf(Math.round(LIT.K))} K) · ${VIEW.emph ? '색 차이 강조' : '흑체 모형색'}`,
@@ -8465,12 +9022,12 @@ function miniPrintSvg(q) {
   return out;
 }
 function openReport() {
-  const hasRec = orderRec.length;
+  const kinds = [orderRec.length && '순서 맞히기', matchRec && '별빛 온도 맞추기'].filter(Boolean), hasRec = kinds.length;
   const hasAns = QUESTIONS.some(q => answers[q.id] || revisions[q.id]), nm = mcqN();
   openModal('학습 리포트', `
     <p class="help-p">${student.sid ? `학번 ${escapeHtml(student.sid)} · 이름 ${escapeHtml(student.name)} <button class="linkbtn" id="rpChange">변경</button>` : '인쇄할 때 학번과 이름을 한 번 물어봐요.'}</p>
     <fieldset class="opts"><legend>학습 리포트에 넣을 내용</legend>
-      ${hasRec ? '<label class="check"><input type="checkbox" id="opRec" checked> 순서 맞히기 기록</label>' : ''}
+      ${hasRec ? '<label class="check"><input type="checkbox" id="opRec" checked> ' + kinds.join('·') + ' 기록</label>' : ''}
       <label class="check"><input type="checkbox" id="opMcq" ${nm ? 'checked' : 'disabled'}> 확인 문제 결과 ${nm ? `(${nm}문제 풂)` : '(아직 풀지 않았어요)'}</label>
       <label class="check"><input type="checkbox" id="opAns" ${hasAns ? 'checked' : 'disabled'}> 탐구 질문 답안${hasAns ? '' : ' (아직 쓴 답안이 없어요)'}</label>
       <label class="check"><input type="checkbox" id="opModel"> 모범 답안 함께 인쇄</label></fieldset>
@@ -8492,6 +9049,9 @@ function openReport() {
 function todayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
 function pvFoot() { return `<footer class="pv-foot">🧪 송쌤과학 (Song Ssaem Science) · ⓒ 2026 송세호 | 아주중학교 · 📺 YouTube @songsamscience · 📷 Instagram @songsamscience · ⚠ 무단 복제·상업적 이용 금지<br>유튜브에서 더 보기: ${CHANNELS.yt}</footer>`; }
 function recTablesHtml() {
+  return orderTableHtml() + mtTableHtml();
+}
+function orderTableHtml() {
   if (!orderRec.length) return '';
   return `<h3 class="pv-sub">별의 색으로 표면 온도 순서 맞히기 (왼쪽 = 표면 온도 높다)</h3><table class="pv-t"><thead><tr><th>#</th><th>별 묶음</th><th>맞힌 자리</th><th>내가 놓은 순서</th></tr></thead><tbody>${orderRec.map(r => `<tr><td>${r.n}</td><td>${escapeHtml(r.set)}</td><td class="num">${r.ok}/${r.total}</td><td>${r.order.map(escapeHtml).join(' › ')}</td></tr>`).join('')}</tbody></table>`;
 }
@@ -8550,6 +9110,9 @@ function bind() {
     const t = e.target.closest('button, a, summary, tr[data-star]'); if (!t) return;
     const d = t.dataset;
     if(t.id==='lookup'){lookupStars();return;}
+    if(d.mt){mtAct(d.mt);return;}
+    if(t.id==='qCheck'){checkOrder();return;}
+    if(t.id==='qShuffle'){$('[data-act="shuffle"]').click();return;}
     if(d.found){
       const s=STAR_BY[d.found];closeModal();setSeason(CON_BY[s.con].season);setCon(s.con);pickSky(s.id);return;
     }
@@ -8634,6 +9197,8 @@ function bind() {
       e.preventDefault(); cycleSky(e.key === 'ArrowRight' ? 1 : -1);
       const g = scenes.sky.el[SKY.sel]; if (t.closest && t.closest('.star') && g) g.g.focus();
     }
+    // 별빛 온도 맞추기: 손잡이에 초점이 없어도 ← → 로 온도를 바꾼다
+    else if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && S.screen === 'match' && MT && MT.phase === 'tune' && !(t.closest && t.closest('.slider-g, .tabs'))) { e.preventDefault(); mtStep(e.key === 'ArrowLeft'); }
     // v2.1.1: 단원 이동 메뉴가 펼쳐져 있으면 숫자 키로 그 뒤에 가려진 보기를 고르지 않음
     else if (S.screen === 'mcq' && /^[1-5]$/.test(e.key) && !mcq.done && !document.querySelector('.unav-btn[aria-expanded="true"]')) {     // 확인 문제: 숫자 키 1~5로 보기 고르기(입력 칸·창이 열려 있으면 위에서 이미 걸러짐)
       const id = mcq.order[mcq.cur]; if (mcq.ans[id] == null) { e.preventDefault(); pickOpt(mcq.perm[id][+e.key - 1]); }
@@ -8652,6 +9217,7 @@ function bind() {
    #sky&season=winter&con=ori&star=rigel   (con=all 하늘 전체 · star=none 고른 별 없음 · lines/labels/temps=0|1)
    #order&set=winter5&order=sorted&check=1 (set: textA·winter5·summer6·con(&con=sco)·random · names=1)
    #chart&hl=ori&star=rigel                #light&C=700 (또는 K=973 · ref=sun)        #quiz&q=2
+   #match (별빛 온도 맞추기 — 하던 자리에서 이어 감, v2.3)
    #mcq (확인 문제 — 지금 문항 또는 결과) · #mcq&q=3 (3번 문항)
    공통: &theme=dark|light · &emph=0|1 · &clean=1(조작판·채널 줄 숨김) · #demo=heat|orion|antares|order|chart (&clean=1 · &speed=1) */
 function parseHash(h) {
@@ -8675,7 +9241,7 @@ function applyHash(h = location.hash) {
   if (p.emph != null && on01(p.emph) !== VIEW.emph) { toggleView('emph'); flash = { text: '', until: 0 }; syncObs(); }
   if (p.clean != null) LabDemo.clean(on01(p.clean));
   if (p.demo && DEMOS[p.demo]) { DEMOS[p.demo].prep(); setTimeout(() => LabDemo.run(p.demo, { speed: +p.speed || 1, prepare: false }), +p.delay || 900); return true; }
-  const scr = { sky: 'sky', stars: 'sky', order: 'compare', compare: 'compare', chart: 'compare', light: 'light', heat: 'light', mcq: 'mcq', quiz: 'quiz' }[p.screen];
+  const scr = { sky: 'sky', stars: 'sky', order: 'compare', compare: 'compare', chart: 'compare', light: 'light', heat: 'light', match: 'match', mcq: 'mcq', quiz: 'quiz' }[p.screen];
   if (!scr) return false;
   if (scr === 'sky') {
     go('sky');
@@ -8705,6 +9271,8 @@ function applyHash(h = location.hash) {
     const r = REFS.find(x => x.id === p.ref), K = +p.K || (p.C != null && p.C !== '' ? +p.C + 273.15 : r ? (r.star ? Kof(STAR_BY[r.id]) : r.C + 273.15) : 0);
     if (K > 0) { scenes.light.setK(K); syncObs(); syncPanel(); }
     if (scenes.light.star) scenes.light.star.settle();          // 해시로 연 장면은 색이 따라오는 사이 없이 바로 그 온도의 색
+  } else if (scr === 'match') {
+    go('match');
   } else if (scr === 'mcq') {
     go('mcq');
     const n = Math.floor(+p.q); if (n >= 1 && n <= mcq.order.length) mcqGo(n - 1);
@@ -8865,11 +9433,12 @@ function init() {
   syncFull();
   renderTabs();
   if (window.UnitNav) UnitNav.mount($('#unitNav'), { current: 'color' });
-  bind();
+  bind(); fitTop();
+  window.addEventListener('resize', fitTop); NARROW.addEventListener('change', refreshActions);
   go(S.screen);
   if (location.hash.length > 1) applyHash();
   // 웹 글꼴이 늦게 오면 글자 폭이 달라진다 → 지금 장면만 다시 맞춘다 (좁은 화면에서 ‘약 5,500 ℃’가 잘리던 것)
-  if (document.fonts) { let ft = 0; const refit = () => { clearTimeout(ft); ft = setTimeout(() => { if (isBench() && scenes[S.screen]) scenes[S.screen].fit(true); }, 150); }; document.fonts.ready.then(refit); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit); }
+  if (document.fonts) { let ft = 0; const refit = () => { clearTimeout(ft); ft = setTimeout(() => { fitTop(); if (isBench() && scenes[S.screen]) scenes[S.screen].fit(true); }, 150); }; document.fonts.ready.then(refit); if (document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', refit); }
   window.addEventListener('hashchange', () => applyHash());
   requestAnimationFrame(loop);
 }
