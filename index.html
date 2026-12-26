@@ -5883,7 +5883,7 @@ void main() {
   };
   const kick = () => { const f = () => g.dispatchEvent(new Event('resize')); requestAnimationFrame(f); setTimeout(f, 260); };
   function fullscreen(btn, o) {
-    o = o || {}; let wide = false, last = null;
+    o = o || {}; let wide = false, last = null, wait = 0;
     const root = d.documentElement, el = () => d.fullscreenElement || d.webkitFullscreenElement || null;
     const req = root.requestFullscreen || root.webkitRequestFullscreen, out = d.exitFullscreen || d.webkitExitFullscreen;
     const can = () => !!req && (d.fullscreenEnabled !== undefined ? d.fullscreenEnabled : d.webkitFullscreenEnabled !== false);
@@ -5896,14 +5896,15 @@ void main() {
       const l = on ? '전체화면 해제 (F 또는 Esc)' : '전체화면 (F)'; btn.setAttribute('aria-label', l); btn.title = l;
       if (!first) { kick(); if (o.onChange) o.onChange(on); }
     }
-    const widen = () => { wide = true; sync(); };
+    const widen = () => { clearTimeout(wait); if (!el()) { wide = true; sync(); } };
     function toggle() {
       if (el()) { out.call(d); return; }
       if (wide) { wide = false; sync(); return; }
       if (!can()) { widen(); return; }
+      clearTimeout(wait); wait = setTimeout(widen, 900);   // 허락도 거절도 답하지 않는 브라우저(앱 안 브라우저)는 화면 안에서 넓힌다
       try { const p = req.call(root, { navigationUI: 'hide' }); if (p && p.catch) p.catch(widen); } catch (e) { widen(); }
     }
-    ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => d.addEventListener(n, sync));
+    ['fullscreenchange', 'webkitfullscreenchange'].forEach(n => d.addEventListener(n, () => { clearTimeout(wait); if (el()) wide = false; sync(); }));
     d.addEventListener('keydown', e => { if (e.key === 'Escape' && wide && !e.defaultPrevented && !d.querySelector('dialog[open]')) { wide = false; sync(); } });
     btn.addEventListener('click', toggle); sync();
     return { toggle, exit() { if (last) toggle(); }, isOn: () => !!last };
@@ -5955,7 +5956,7 @@ void main() {
     const want = ws || W; return st.textContent.split('\n').filter(l => want.some(w => l.includes('font-weight:' + w + ';'))).join('\n');
   }
   const fontsReady = ws => !d.fonts ? Promise.resolve() : Promise.all((ws || W).map(w => d.fonts.load(w + ' 16px Paperlogy', '가A1'))).then(() => { }, () => { });
-  g.U8 = { version: 1.1, icons: IC, fullscreen, fold, updates, fontCss, fontsReady };
+  g.U8 = { version: 1.2, icons: IC, fullscreen, fold, updates, fontCss, fontsReady };
 })(window);
 
 /* unitnav.js v2.1 — 8단원 「별과 우주」 실험실 사이 이동 메뉴 + 탐험 여권(도장) (여섯 실험실 공용, 스타일 포함)
