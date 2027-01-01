@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark light">
-<meta name="version" content="3.00">
+<meta name="version" content="3.01">
 <meta name="theme-color" id="metaTheme" content="#0a0f19">
 <meta name="description" content="오리온자리·전갈자리·페가수스자리 등 별자리 14개의 별 99개를 골라 별의 색과 표면 온도를 비교하는 중학교 과학 가상실험실">
 <meta property="og:title" content="송쌤과학 가상실험실 | 별의 색">
@@ -854,7 +854,7 @@ body.demo-clean .body,body.demo-clean .lab{grid-template-columns:minmax(0,1fr)}
   <section class="quiz" id="quiz" hidden></section>
 </main>
 </div>
-<footer class="u8-copy"><b>송쌤과학</b><span>ⓒ 2026 송세호 | 아주중학교</span><span>무단 복제·상업적 이용 금지</span></footer>
+<footer class="u8-copy"><b>송쌤과학</b><span>ⓒ 2026 송세호</span><span>무단 복제·상업적 이용 금지</span></footer>
 <dialog class="drawer sheet" id="theory" aria-labelledby="theoryTitle">
   <div class="d-head"><h2 class="u8-title" id="theoryTitle">별의 색 <b>원리 카드</b></h2><button class="icon-btn" data-close aria-label="닫기 (Esc)" title="닫기 (Esc)"></button></div>
   <div class="d-body" id="theoryBody"></div>
@@ -6138,8 +6138,8 @@ void main() {
    ════════════════════════════════════════════════════════════════════ */
 /* 구형 아이패드(iPadOS 15)·크롬 98 이하에는 roundRect가 없다 → 모서리가 각진 네모로 대신 그린다(없으면 3D 화면의 결과 저장이 멈춤 — vendor/stage3d.js가 쓴다) */
 if (typeof CanvasRenderingContext2D === 'function' && !CanvasRenderingContext2D.prototype.roundRect) CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h) { this.rect(x, y, w, h); };
-const APP_VERSION = '3.00';
-const APP_DATE = '2026-12-26';
+const APP_VERSION = '3.01';
+const APP_DATE = '2027-01-02';
 
 /* ── 온도 ── */
 const toC = K => K - 273.15;
@@ -8941,7 +8941,7 @@ function openHelp() {
     <h3>출처와 제작</h3>
     <p>중학교 과학 교과서(2022 개정 교육과정) 여러 출판사의 ‘별의 색과 표면 온도’ 단원 — 해 보기, 디지털+해 보기, 스스로 평가, 스스로 확인하기 내용을 바탕으로 새로 구성했어요. 성취기준 [9과15-01] 별의 표면 온도와 색의 관계.</p>
     <p>별의 온도·위치·밝기: 영어 위키백과 각 별 문서(Betelgeuse, Rigel, Sirius 등)의 정보 상자. 사람 눈의 색 감각: CIE 1931 등색 함수의 Wyman·Sloan·Shirley(2013) 근사식.</p>
-    <p class="brandblock"><b>송쌤과학</b> (Song Ssaem Science)<br>ⓒ 2026 송세호 | 아주중학교<br>유튜브 <a href="${CHANNELS.yt}" target="_blank" rel="noopener noreferrer" aria-label="송쌤과학 유튜브 채널 (새 창)">@songsamscience</a> · 인스타그램 <a href="${CHANNELS.ig}" target="_blank" rel="noopener noreferrer" aria-label="송쌤과학 인스타그램 (새 창)">@songsamscience</a><br>무단 복제·상업적 이용 금지</p>
+    <p class="brandblock"><b>송쌤과학</b> (Song Ssaem Science)<br>ⓒ 2026 송세호<br>유튜브 <a href="${CHANNELS.yt}" target="_blank" rel="noopener noreferrer" aria-label="송쌤과학 유튜브 채널 (새 창)">@songsamscience</a> · 인스타그램 <a href="${CHANNELS.ig}" target="_blank" rel="noopener noreferrer" aria-label="송쌤과학 인스타그램 (새 창)">@songsamscience</a><br>무단 복제·상업적 이용 금지</p>
     <details class="more"><summary>온도와 색을 해석할 때</summary><p>이 실험실의 황색은 온도에 따른 분류예요. 우주에서 본 태양빛은 흰색에 가까워요. 태양의 정점이 약 502 nm여도 눈에는 여러 파장의 빛이 함께 들어와요.</p>
 <p>파장별 세기가 가장 큰 파장(nm)은 약 2,897,772를 절대 온도(K)로 나눈 값이에요. 각 그래프의 세로축은 표시 구간 안에서만 맞췄으므로 온도가 다른 두 물체의 밝기를 곡선 높이로 비교할 수 없어요.</p>
 <p>참고 자료 · NIST CODATA 2018, 빈의 변위 상수 · Stanford Solar Center, How to Determine the Color of the Sun? · Dupree 외(2022), ApJ 936, 18, 표 1.</p></details>
@@ -9205,7 +9205,7 @@ function openReport() {
   });
 }
 function todayStr() { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; }
-function pvFoot() { return `<footer class="pv-foot">송쌤과학 (Song Ssaem Science) · ⓒ 2026 송세호 | 아주중학교 · 유튜브·인스타그램 @songsamscience · 무단 복제·상업적 이용 금지 · 버전 ${APP_VERSION}<br>유튜브에서 더 보기: ${CHANNELS.yt}</footer>`; }
+function pvFoot() { return `<footer class="pv-foot">송쌤과학 (Song Ssaem Science) · ⓒ 2026 송세호 · 유튜브·인스타그램 @songsamscience · 무단 복제·상업적 이용 금지 · 버전 ${APP_VERSION}<br>유튜브에서 더 보기: ${CHANNELS.yt}</footer>`; }
 function recTablesHtml() {
   return orderTableHtml() + mtTableHtml();
 }
@@ -9555,11 +9555,11 @@ window.LabDemo = LabDemo;
 
 /* ═══════════ 새로워진 점 — 제작안내.md의 판 기록에서 학생이 알아볼 변화만 (새 판부터 5개) ═══════════ */
 const UPDATES = [
-  { v: APP_VERSION, d: APP_DATE, t: ['글자와 화면을 새로 꾸미고, 비교하는 별을 크게 그렸어요.', '화면 메뉴를 왼쪽으로 옮기고 자주 쓰는 단추를 장면 아래에 모았어요.', '휴대폰에서 별 이름이 겹치지 않게 두 줄로 놓아요.'] },
+  { v: APP_VERSION, d: APP_DATE, t: ['저작권 줄의 글을 고쳤어요.'] },
+  { v: '3.00', d: '2026-12-26', t: ['글자와 화면을 새로 꾸미고, 비교하는 별을 크게 그렸어요.', '화면 메뉴를 왼쪽으로 옮기고 자주 쓰는 단추를 장면 아래에 모았어요.', '휴대폰에서 별 이름이 겹치지 않게 두 줄로 놓아요.'] },
   { v: '2.3', d: '2026-12-25', t: ['별의 색을 보고 온도를 찾는 ‘별빛 온도 맞추기’가 생겼어요.', '별 이름을 ‘아크투루스’로 바로잡았어요.'] },
   { v: '2.2', d: '2026-12-20', t: ['이름으로 별을 찾고, 기준별을 고정해 두 별을 비교할 수 있어요.', '온도를 숫자로 직접 넣을 수 있어요.'] },
-  { v: '2.1.1', d: '2026-12-10', t: ['단원 메뉴를 펼친 채 숫자 키를 누르면 답이 골라지던 것을 고쳤어요.'] },
-  { v: '2.1', d: '2026-12-09', t: ['객관식 확인 문제 10개가 생겼어요.'] },
+  { v: '2.1.1', d: '2026-12-10', t: ['단원 메뉴를 펼친 채 숫자 키를 누르면 답이 골라지던 것을 고쳤어요.'] }
 ];
 
 /* ═══════════ 시작 ═══════════ */
